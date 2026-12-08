@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Геометрия 9Ә — Ұқсастық. Тестілер жинағы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;1,400&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2a44;--muted:#5b6478;--line:#d6dae3;--bg:#f5f5f2;--card:#fff;--accent:#2c4a7a;--ok:#1e7a46;--okbg:#e5f3ea;--bad:#b3261e;--badbg:#fbe8e6;--warn:#7a5200;--warnbg:#fff6e0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans',Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:22px 16px 60px}
+h1,h2,h3,h4{font-family:'Noto Serif',Georgia,serif;font-weight:600;margin:0 0 .4em}
+h1{font-size:1.6rem}h2{font-size:1.3rem}h3{font-size:1.12rem}
+.top{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:22px}
+.top .sub{color:var(--muted);font-size:.95rem}
+.kicker{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--muted);margin:0 0 4px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.tcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:16px 18px}
+.tdate{font-family:'Noto Serif',Georgia,serif;font-size:.95rem;color:var(--accent);font-weight:600}
+.goals{margin:.3em 0 .8em;padding-left:1.1em;color:var(--muted);font-size:.92rem}
+.tbtns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:.95rem;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 16px;cursor:pointer;border-radius:2px}
+.btn:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
+.btn:disabled{background:#c9cdd6;border-color:#c9cdd6;color:#fff;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.ghost:hover:not(:disabled){background:#eef1f6;color:var(--ink)}
+.linkbtn{font:inherit;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0}
+.panel{background:var(--card);border:1px solid var(--line);padding:22px 24px}
+dl.meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:12px 0 18px;font-size:.95rem}
+dl.meta dt{color:var(--muted)}dl.meta dd{margin:0}
+.field{display:block;margin:0 0 14px}
+.field span{display:block;font-size:.9rem;color:var(--muted);margin-bottom:4px}
+.field input,.field select{font:inherit;width:100%;max-width:420px;padding:9px 10px;border:1px solid #b9bfcc;background:#fff;border-radius:2px}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.radios{display:flex;gap:10px}
+.radios label{border:1px solid #b9bfcc;padding:8px 18px;cursor:pointer;background:#fff}
+.radios input{margin-right:6px}
+.radios label:has(input:checked){border-color:var(--ink);background:#eef1f6}
+.rules{border:1px solid var(--line);background:#fafbfc;padding:10px 14px;font-size:.92rem;margin:4px 0 18px}
+.rules li{margin:2px 0}
+.qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px;font-size:.92rem;color:var(--muted)}
+.timer{font-family:'Noto Serif',Georgia,serif;font-size:1.25rem;color:var(--ink);border:1px solid var(--ink);padding:2px 12px;min-width:84px;text-align:center}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.prog{height:4px;background:#e3e6ec;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--accent)}
+.qhead{font-family:'Noto Serif',Georgia,serif;font-weight:600;margin-bottom:6px}
+.tag{font-family:'Noto Sans',Arial,sans-serif;font-weight:400;font-size:.78rem;color:var(--muted);border:1px solid var(--line);padding:1px 8px;margin-left:8px;vertical-align:middle}
+.qtext{font-size:1.06rem;margin-bottom:10px}
+.ru{font-style:italic;color:var(--muted);font-size:.95rem;margin:-4px 0 10px}
+.figbox{text-align:center;margin:8px 0 14px}
+.fig{max-width:100%;height:auto}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:flex-start;width:100%;padding:10px 14px;background:#fff;border:1px solid #b9bfcc;cursor:pointer;border-radius:2px;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .ol{font-family:'Noto Serif',Georgia,serif;font-weight:600;min-width:1.2em}
+.opt .ru{display:block;margin:2px 0 0}
+.opt.sel{border-color:var(--ink);background:#eef1f6;box-shadow:inset 3px 0 0 var(--ink)}
+.opt.good{border-color:var(--ok);background:var(--okbg);box-shadow:inset 3px 0 0 var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);box-shadow:inset 3px 0 0 var(--bad)}
+.opt:disabled{cursor:default}
+.numbox input{font:inherit;font-size:1.15rem;width:200px;padding:8px 10px;border:1px solid #b9bfcc;margin-top:4px}
+.numbox input.good{border-color:var(--ok);background:var(--okbg)}
+.numbox input.bad{border-color:var(--bad);background:var(--badbg)}
+.hint{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.result-table{border-collapse:collapse;margin:12px 0;font-size:.95rem}
+.result-table td{border:1px solid var(--line);padding:6px 12px}
+.result-table td:first-child{color:var(--muted)}
+.big{font-family:'Noto Serif',Georgia,serif;font-size:2.2rem;font-weight:600}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.dots span{width:34px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:.85rem}
+.dots .y{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.dots .n{border-color:var(--bad);color:var(--bad);background:var(--badbg)}
+.status{padding:8px 12px;border:1px solid var(--line);background:#fafbfc;font-size:.92rem}
+.status.ok{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.status.err{border-color:var(--bad);color:var(--bad);background:var(--badbg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.chips button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:#fff;padding:4px 11px;cursor:pointer;color:var(--ink)}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips button.done{border-color:var(--ok);color:var(--ok)}
+.chips button.done.on{background:var(--ok);color:#fff}
+.fb{margin-top:10px;font-size:.95rem;min-height:1.4em}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.sol{margin-top:14px;border:1px solid var(--ok);border-left:4px solid var(--ok);background:#f4faf6;padding:12px 16px}
+.sol h4{font-size:1rem;margin-bottom:6px}
+.sol p{margin:.3em 0}
+.theory{font-size:.98rem}
+.theory h3{margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.theory .f{font-family:'Noto Serif',Georgia,serif;background:#f3f5f9;border-left:3px solid var(--accent);padding:6px 12px;margin:6px 0}
+.theory p{margin:.35em 0}
+.modal{position:fixed;inset:0;background:rgba(20,26,40,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.mbox{background:#fff;max-width:480px;width:100%;padding:22px 24px;border-top:4px solid var(--ink)}
+.mbox.warn{border-top-color:var(--bad)}
+.mbox p{margin:.4em 0 1em}
+.mbox input{font:inherit;width:100%;padding:9px 10px;border:1px solid #b9bfcc;margin-bottom:8px}
+.err{color:var(--bad);font-size:.9rem;min-height:1.2em}
+.foot{margin-top:26px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:560px){.panel{padding:16px}.big{font-size:1.8rem}body{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ БАСТЫ БЕТ ============ -->
+<section id="home" class="screen">
+  <div class="top">
+    <p class="kicker">Геометрия · 9Ә сынып · 2026–2027 оқу жылы</p>
+    <h1>Ұқсастық. Тестілер жинағы</h1>
+    <div class="sub">Математика пәнінің мұғалімі – Кунгозин Даулет Багдашұлы</div>
+  </div>
+  <div id="cards" class="grid"></div>
+  <div class="foot">
+    Тест оқушыларға сабақ күні сағат 08:00-ден бастап ашылады. 3-нұсқа (талдау) — тек мұғалімге, құпиясөз арқылы.
+    &nbsp;<button class="linkbtn" id="teacherLogin">Мұғалім ретінде кіру</button>
+    <span id="teacherState"></span>
+  </div>
+</section>
+
+<!-- ============ БАСТАПҚЫ ТЕРЕЗЕ ============ -->
+<section id="start" class="screen" hidden>
+  <div class="panel">
+    <p class="kicker">Тест</p>
+    <h1 id="stTitle"></h1>
+    <dl class="meta">
+      <dt>Пән</dt><dd>Геометрия</dd>
+      <dt>Мұғалім</dt><dd>математика пәнінің мұғалімі – Кунгозин Даулет Багдашұлы</dd>
+      <dt>Күні</dt><dd id="stDate"></dd>
+      <dt>Оқу мақсаты</dt><dd id="stGoals"></dd>
+    </dl>
+    <label class="field"><span>Аты-жөніңіз (тегі, аты)</span><input id="fio" autocomplete="off" placeholder="Введите ФИ"></label>
+    <label class="field"><span>Сынып</span>
+      <select id="cls"><option value="">— таңдаңыз —</option><option value="9Ә">9Ә</option></select></label>
+    <div class="field"><span>Нұсқа</span>
+      <div class="radios">
+        <label><input type="radio" name="var" value="1">1-нұсқа</label>
+        <label><input type="radio" name="var" value="2">2-нұсқа</label>
+      </div>
+    </div>
+    <ul class="rules">
+      <li>10 сұрақ: 8 сұрақ — бір дұрыс жауапты таңдау, 2 сұрақ — сандық жауапты енгізу.</li>
+      <li>Әр сұраққа 3 минут. Уақыт біткенде келесі сұраққа автоматты түрде өтесіз.</li>
+      <li>1 тапсырма — 1 балл, барлығы 10 балл.</li>
+      <li><b>Тест кезінде бетті жасыруға (басқа қойындыға, қосымшаға өтуге) болмайды. Әр жасырған сайын баға 1 балға төмендетіледі.</b></li>
+    </ul>
+    <div class="actions" style="border:0;padding:0;margin-top:0">
+      <button class="btn ghost" id="stBack">← Артқа</button>
+      <button class="btn" id="stNext" disabled>Келесі →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ТЕСТ ============ -->
+<section id="quiz" class="screen" hidden>
+  <div class="panel">
+    <div class="qbar">
+      <div><b id="qTitle"></b><br><span id="qWho"></span></div>
+      <div style="text-align:right"><span id="qNum"></span> &nbsp; <span class="timer" id="timer">3:00</span><br><span id="qBlur"></span></div>
+    </div>
+    <div class="prog"><i id="progBar" style="width:0"></i></div>
+    <div id="qBody"></div>
+    <div class="actions">
+      <span class="hint" id="qHint">Жауапты таңдап, «Келесі» батырмасын басыңыз.</span>
+      <button class="btn" id="qNext">Келесі →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ НӘТИЖЕ ============ -->
+<section id="result" class="screen" hidden>
+  <div class="panel">
+    <p class="kicker">Тест аяқталды</p>
+    <h1 id="rsTitle"></h1>
+    <div class="big" id="rsScore"></div>
+    <table class="result-table" id="rsTable"></table>
+    <div class="dots" id="rsDots"></div>
+    <div class="status" id="sendStatus">Нәтиже мұғалімге жіберілуде…</div>
+    <div class="actions" style="border:0">
+      <button class="btn ghost" id="rsRetry" hidden>Қайта жіберу</button>
+      <button class="btn" id="rsHome">Басты бетке</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3-НҰСҚА: ТАЛДАУ ============ -->
+<section id="review" class="screen" hidden>
+  <div class="panel">
+    <p class="kicker">3-нұсқа · Тапсырмаларды талдау (мұғалімге арналған) · <i>Разбор заданий (для учителя)</i></p>
+    <h1 id="rvTitle"></h1>
+    <div class="chips" id="rvChips"></div>
+    <div id="rvBody"></div>
+  </div>
+</section>
+
+</div>
+
+<!-- Модаль: құпиясөз -->
+<div class="modal" id="passModal" hidden>
+  <div class="mbox">
+    <h3>Мұғалімге арналған бөлім</h3>
+    <p>Құпиясөзді енгізіңіз. <i style="color:#5b6478">Введите пароль.</i></p>
+    <input type="password" id="passIn" autocomplete="off">
+    <div class="err" id="passErr"></div>
+    <div class="actions" style="border:0;padding:0;margin-top:8px">
+      <button class="btn ghost" id="passCancel">Болдырмау</button>
+      <button class="btn" id="passOk">Кіру</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модаль: бетті жасыру ескертуі -->
+<div class="modal" id="warnModal" hidden>
+  <div class="mbox warn">
+    <h3 style="color:#b3261e">Ескерту!</h3>
+    <p id="warnText"></p>
+    <div style="text-align:right"><button class="btn" id="warnOk">Түсіндім, тестті жалғастыру</button></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   БАПТАУЛАР — Apps Script веб-қосымшасының URL-ін осы жерге қойыңыз
+   ===================================================================== */
+const CFG = {
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbx7-PWIY2f6u58_ojtHQQboZcpUe_BLVa97xWBGhzHQc7Nk2tupjTZhYTDlCbMFDmes/exec',
+  TEACHER_PASS: 'algebra8',
+  SEC_PER_Q: 180,      // әр сұраққа 3 минут
+  PENALTY: 1,          // әр жасыру үшін −1 балл
+  OPEN_HOUR: 8         // сабақ күні 08:00-де ашылады
+};
+
+/* =====================================================================
+   SVG ФИГУРАЛАР
+   ===================================================================== */
+const INK='#1f2a44', FILL='#eef2f8', FILL2='#d9e3f1', LBL='#2c4a7a';
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1]], mul=(a,k)=>[a[0]*k,a[1]*k];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1], len=a=>Math.hypot(a[0],a[1]), nrm=a=>mul(a,1/(len(a)||1));
+const lerp=(a,b,t)=>add(a,mul(sub(b,a),t)), cen=ps=>mul(ps.reduce(add,[0,0]),1/ps.length);
+const f1=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
+function svg(w,h,inner){return `<svg class="fig" viewBox="0 0 ${w} ${h}" width="${w}" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Arial, sans-serif">${inner}</svg>`;}
+function pg(ps,fill){return `<polygon points="${ps.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${fill||'none'}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;}
+function ln(a,b,o={}){return `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${o.c||INK}" stroke-width="${o.w||1.8}" ${o.dash?'stroke-dasharray="6 4"':''}/>`;}
+function tx(p,s,o={}){return `<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="${o.a||'middle'}" dominant-baseline="central" font-size="${o.size||15}" fill="${o.c||INK}" ${o.it?'font-style="italic"':''} ${o.b?'font-weight="600"':''}>${s}</text>`;}
+function vl(p,c,s,d=16){return tx(add(p,mul(nrm(sub(p,c)),d)),s,{it:true,b:true,size:16});}
+function sl(a,b,ref,s,d=14){const m=mul(add(a,b),.5);let n=nrm([-(b[1]-a[1]),b[0]-a[0]]);if(dot(n,sub(m,ref))<0)n=mul(n,-1);return tx(add(m,mul(n,d)),s,{c:LBL,size:14});}
+function arc(P,A,B,r,tick){const u=nrm(sub(A,P)),v=nrm(sub(B,P));const s=add(P,mul(u,r)),e=add(P,mul(v,r));const sw=(u[0]*v[1]-u[1]*v[0])>0?1:0;
+  let o=`<path d="M${f1(s)} A${r} ${r} 0 0 ${sw} ${f1(e)}" fill="none" stroke="${INK}" stroke-width="1.4"/>`;
+  if(tick){const m=nrm(add(u,v));o+=ln(add(P,mul(m,r-4)),add(P,mul(m,r+4)),{w:1.4});}return o;}
+function rmark(P,A,B,s=10){const u=nrm(sub(A,P)),v=nrm(sub(B,P));const p1=add(P,mul(u,s)),p2=add(p1,mul(v,s)),p3=add(P,mul(v,s));return `<path d="M${f1(p1)} L${f1(p2)} L${f1(p3)}" fill="none" stroke="${INK}" stroke-width="1.4"/>`;}
+/* үшбұрыш пішіндері: [A(сол), B(жоғары), C(оң)], табаны = 1 */
+function shA(a,c){const r=Math.PI/180,t=Math.sin(c*r)/Math.sin((a+c)*r);return [[0,0],[t*Math.cos(a*r),-t*Math.sin(a*r)],[1,0]];}
+function shS(ab,bc,ac){const x=(ab*ab-bc*bc+ac*ac)/(2*ac),y=Math.sqrt(Math.max(ab*ab-x*x,0));return [[0,0],[x/ac,-y/ac],[1,0]];}
+function fit(sh,w,maxH){const xs=sh.map(p=>p[0]),h=-Math.min(...sh.map(p=>p[1]));const mn=Math.min(...xs),mx=Math.max(...xs);let s=w/(mx-mn);if(h*s>maxH)s=maxH/h;return sh.map(p=>[(p[0]-mn)*s,p[1]*s]);}
+const place=(ps,dx,dy)=>ps.map(p=>[p[0]+dx,p[1]+dy]);
+function tri(ps,names,sides,angs,fill){const c=cen(ps);let s=pg(ps,fill||FILL);
+  (angs||[]).forEach((a,i)=>{if(!a)return;const p=ps[i],A=ps[(i+1)%3],B=ps[(i+2)%3];s+=arc(p,A,B,18);const m=nrm(add(nrm(sub(A,p)),nrm(sub(B,p))));s+=tx(add(p,mul(m,38)),a,{size:13});});
+  names.forEach((n,i)=>s+=vl(ps[i],c,n));(sides||[]).forEach((L,i)=>{if(L)s+=sl(ps[i],ps[(i+1)%3],c,L);});return s;}
+const G=shA(62,48);
+/* Екі үшбұрыш қатар */
+function figPair(o){const A=fit(o.s1||G,o.w1||110,o.h1||100),B=fit(o.s2||o.s1||G,o.w2||190,o.h2||150);
+  const hA=-Math.min(...A.map(p=>p[1])),hB=-Math.min(...B.map(p=>p[1]));const H=Math.max(hA,hB)+64,base=H-30;
+  const wA=Math.max(...A.map(p=>p[0])),wB=Math.max(...B.map(p=>p[0]));const pA=place(A,40,base),pB=place(B,40+wA+80,base);
+  let s=tri(pA,o.n1||['A','B','C'],o.sd1,o.an1)+tri(pB,o.n2||['A₁','B₁','C₁'],o.sd2,o.an2);
+  if(o.in1)s+=tx(cen(pA),o.in1,{size:13});if(o.in2)s+=tx(cen(pB),o.in2,{size:14});
+  return svg(40+wA+80+wB+40,H,s);}
+/* DE ∥ AC */
+function figPar(o){const A=[40,220],B=[165,32],C=[320,220],D=lerp(B,A,o.t),E=lerp(B,C,o.t),c=cen([A,B,C]);
+  let s=pg([A,B,C],FILL)+pg([D,B,E],FILL2)+ln(D,E,{w:2});
+  s+=vl(A,c,'A')+vl(B,c,'B')+vl(C,c,'C')+tx(add(D,[-16,0]),'D',{it:true,b:true,size:16})+tx(add(E,[16,0]),'E',{it:true,b:true,size:16});
+  if(o.BD)s+=sl(B,D,C,o.BD);if(o.DA)s+=sl(D,A,C,o.DA);if(o.BE)s+=sl(B,E,A,o.BE);if(o.EC)s+=sl(E,C,A,o.EC);
+  if(o.DE)s+=sl(D,E,B,o.DE);if(o.AC)s+=sl(A,C,B,o.AC);
+  if(o.sIn)s+=tx(add(cen([D,B,E]),[0,4]),o.sIn,{size:12});if(o.cap)s+=tx([350,20],o.cap,{a:'end',size:14});
+  return svg(360,252,s);}
+/* Тікбұрышты үшбұрыш, CH — биіктік */
+function figRight(o){const y=205,A=[30,y],B=[350,y],L=320,hx=30+L*o.p,h=L*Math.sqrt(o.p*(1-o.p)),C=[hx,y-h],H=[hx,y],c=cen([A,B,C]);
+  let s=pg([A,B,C],FILL)+ln(C,H,{w:1.8})+rmark(C,A,B,11)+rmark(H,B,C,9);
+  s+=vl(A,c,'A')+vl(B,c,'B')+vl(C,c,'C')+tx([hx-8,y-12],'H',{a:'end',it:true,b:true,size:16});
+  if(o.AH)s+=tx([(30+hx)/2,y+15],o.AH,{c:LBL,size:14});if(o.HB)s+=tx([(hx+350)/2,y+15],o.HB,{c:LBL,size:14});
+  if(o.CH)s+=tx([hx+8,y-h/2],o.CH,{a:'start',c:LBL,size:14});if(o.AC)s+=sl(A,C,B,o.AC);if(o.BC)s+=sl(C,B,A,o.BC);
+  if(o.AB)s+=tx([190,y+38],o.AB,{c:LBL,size:14});
+  if(o.cap)s+=tx([355,18],o.cap,{a:'end',size:14});
+  return svg(380,y+(o.AB?52:32),s);}
+/* Биссектриса: n=[сол, жоғары, оң, табандағы нүкте], l — жоғары-сол қабырға, r — жоғары-оң, b — табан */
+function figBis(o){const n=o.n||['A','B','C','D'];const sh=fit(shS(o.l,o.r,o.b),290,150);const ps=place(sh,40,195);const [L,T,R]=ps;
+  const D=lerp(L,R,o.l/(o.l+o.r)),c=cen(ps);let s=pg(ps,FILL)+ln(T,D,{w:1.8})+arc(T,L,D,26,1)+arc(T,D,R,26,1);
+  s+=vl(L,c,n[0])+vl(T,c,n[1])+vl(R,c,n[2])+tx(add(D,[0,18]),n[3],{it:true,b:true,size:16});
+  if(o.lt)s+=sl(L,T,R,o.lt);if(o.tr)s+=sl(T,R,L,o.tr);if(o.ld)s+=sl(L,D,T,o.ld,15);if(o.dr)s+=sl(D,R,T,o.dr,15);
+  if(o.base)s+=tx(add(mul(add(L,R),.5),[0,40]),o.base,{c:LBL,size:14});if(o.cap)s+=tx([360,16],o.cap,{a:'end',size:14});
+  if(o.sl)s+=tx(cen([L,T,D]),o.sl,{size:12});if(o.sr)s+=tx(cen([T,R,D]),o.sr,{size:12});
+  return svg(370,o.base?250:230,s);}
+/* Трапеция, диагональдары O нүктесінде */
+function figTrap(o){const A=[30,200],D=[330,200],tw=300*o.r,B=[205-tw/2,55],C=[205+tw/2,55],O=lerp(A,C,1/(1+o.r)),c=cen([A,B,C,D]);
+  let s=pg([B,O,C],FILL2)+pg([A,O,D],FILL2)+pg([A,B,C,D])+ln(A,C)+ln(B,D);
+  s+=vl(A,c,'A')+vl(B,c,'B')+vl(C,c,'C')+vl(D,c,'D')+tx(add(O,[18,0]),'O',{it:true,b:true,size:16});
+  if(o.BC)s+=tx([205,38],o.BC,{c:LBL,size:14});if(o.AD)s+=tx([180,218],o.AD,{c:LBL,size:14});
+  if(o.s1)s+=tx(add(cen([B,O,C]),[0,-2]),o.s1,{size:12});if(o.s2)s+=tx(add(cen([A,O,D]),[0,6]),o.s2,{size:13});
+  return svg(370,236,s);}
+/* Екі ұқсас тіктөртбұрыш / шаршы */
+function figRects(o){const w=o.w||60,h=o.h||40,k=o.k||2.5,base=40+h*k;const x2=40+w+60;
+  let s=`<rect x="40" y="${base-h}" width="${w}" height="${h}" fill="${FILL}" stroke="${INK}" stroke-width="2"/>`+
+        `<rect x="${x2}" y="${base-h*k}" width="${w*k}" height="${h*k}" fill="${FILL}" stroke="${INK}" stroke-width="2"/>`;
+  if(o.in1)s+=tx([40+w/2,base-h/2],o.in1,{size:13});if(o.in2)s+=tx([x2+w*k/2,base-h*k/2],o.in2,{size:15});
+  if(o.b1)s+=tx([40+w/2,base+15],o.b1,{c:LBL,size:14});if(o.b2)s+=tx([x2+w*k/2,base+15],o.b2,{c:LBL,size:14});
+  return svg(x2+w*k+40,base+34,s);}
+/* Екі ұқсас тікбұрышты үшбұрыш: катеттер a (тік), b (жатық) */
+function figRPair(o){const sc=o.sc||22,k=o.k||1.8;const mk=(x0,base,s)=>[[x0,base],[x0,base-o.a*s],[x0+o.b*s,base]];
+  const H=o.a*sc*Math.max(1,k)+60,base=H-30;const P1=mk(40,base,sc),x2=40+o.b*sc+70,P2=mk(x2,base,sc*k);
+  let s='';[[P1,o.l1],[P2,o.l2]].forEach(([P,l])=>{const c=cen(P);s+=pg(P,FILL)+rmark(P[0],P[1],P[2],10);
+    if(l[0])s+=sl(P[0],P[1],c,l[0]);if(l[1])s+=sl(P[0],P[2],c,l[1]);if(l[2])s+=sl(P[1],P[2],c,l[2]);});
+  return svg(x2+o.b*sc*k+40,H,s);}
+
+/* =====================================================================
+   ТАПСЫРМАЛАР
+   mc(сұрақ, нұсқалар[0 = дұрыс], фигура) · num(сұрақ, жауап, фигура)
+   3-нұсқа: қосымша qr (орысша), or (нұсқалардың аудармасы), sol / solr
+   ===================================================================== */
+const mc=(q,o,fig,x={})=>Object.assign({t:'mc',q,o,a:0,fig},x);
+const num=(q,a,fig,x={})=>Object.assign({t:'num',q,a,fig},x);
+const R3=(qr,sol,solr,or)=>({qr,sol,solr,or});
+
+const T1_THEORY=`
+<h3>1. Ұқсас фигуралар <i class="ru" style="font-size:.9em">/ Подобные фигуры</i></h3>
+<p>Бір фигураны екінші фигураға ұқсастық түрлендіру арқылы көшіруге болса, олар <b>ұқсас фигуралар</b> деп аталады. Сәйкес қабырғаларының қатынасы — <b>ұқсастық коэффициенті k</b>.</p>
+<p class="ru">Фигуры называются подобными, если одна переводится в другую преобразованием подобия. Отношение соответствующих сторон — коэффициент подобия k.</p>
+<div class="f">k = A₁B₁ : AB = B₁C₁ : BC = A₁C₁ : AC</div>
+<h3>2. Периметрлер мен аудандар <i class="ru" style="font-size:.9em">/ Периметры и площади</i></h3>
+<p>Ұқсас фигуралардың периметрлерінің қатынасы k-ға, ал аудандарының қатынасы <b>k²</b>-ға тең.</p>
+<p class="ru">Отношение периметров подобных фигур равно k, а отношение площадей равно k².</p>
+<div class="f">P₁ : P = k &nbsp;&nbsp;&nbsp; S₁ : S = k² &nbsp;&nbsp;&nbsp; k = √(S₁ : S)</div>
+<h3>3. Параллель түзу <i class="ru" style="font-size:.9em">/ Параллельная прямая</i></h3>
+<p>Егер DE ∥ AC болса (D ∈ AB, E ∈ BC), онда ΔDBE ∼ ΔABC және k = BD : BA.</p>
+<p class="ru">Если DE ∥ AC, то ΔDBE ∼ ΔABC и k = BD : BA.</p>
+<div class="f">Мысал: BD : DA = 1 : 2 ⇒ BD : BA = 1 : 3 ⇒ S(DBE) : S(ABC) = 1 : 9</div>`;
+
+const T2_THEORY=`
+<h3>1. Ұқсас үшбұрыштар <i class="ru" style="font-size:.9em">/ Подобные треугольники</i></h3>
+<p>Сәйкес бұрыштары тең және сәйкес қабырғалары пропорционал үшбұрыштар ұқсас деп аталады: ΔABC ∼ ΔA₁B₁C₁.</p>
+<p class="ru">Треугольники, у которых соответствующие углы равны, а соответствующие стороны пропорциональны, называются подобными.</p>
+<h3>2. Ұқсастық белгілері <i class="ru" style="font-size:.9em">/ Признаки подобия</i></h3>
+<p><b>I белгі (екі бұрыш):</b> бір үшбұрыштың екі бұрышы екінші үшбұрыштың екі бұрышына тең болса, үшбұрыштар ұқсас.</p>
+<p class="ru">I признак: два угла одного треугольника равны двум углам другого.</p>
+<p><b>II белгі (екі қабырға және арасындағы бұрыш):</b> екі қабырғасы пропорционал және олардың арасындағы бұрыштары тең болса.</p>
+<p class="ru">II признак: две стороны пропорциональны, а углы между ними равны.</p>
+<p><b>III белгі (үш қабырға):</b> үш қабырғасы пропорционал болса.</p>
+<p class="ru">III признак: три стороны одного треугольника пропорциональны трём сторонам другого.</p>
+<h3>3. Қасиеттері <i class="ru" style="font-size:.9em">/ Свойства</i></h3>
+<div class="f">P₁ : P = k &nbsp;&nbsp;&nbsp; S₁ : S = k²</div>
+<p>Трапецияның диагональдары қиылысқанда пайда болған ΔBOC және ΔDOA ұқсас, k = AD : BC.</p>
+<p class="ru">Треугольники BOC и DOA, образованные диагоналями трапеции, подобны, k = AD : BC.</p>`;
+
+const T3_THEORY=`
+<h3>1. Тікбұрышты үшбұрыштардың ұқсастығы <i class="ru" style="font-size:.9em">/ Подобие прямоугольных треугольников</i></h3>
+<p>Екі тікбұрышты үшбұрыштың бір сүйір бұрышы тең болса, олар ұқсас. Сондай-ақ катеттері пропорционал болса, немесе гипотенузасы мен катеті пропорционал болса, ұқсас.</p>
+<p class="ru">Прямоугольные треугольники подобны, если у них равны острые углы, либо пропорциональны катеты, либо пропорциональны гипотенуза и катет.</p>
+<h3>2. Гипотенузаға түсірілген биіктік <i class="ru" style="font-size:.9em">/ Высота, проведённая к гипотенузе</i></h3>
+<p>ΔABC (∠C = 90°), CH — биіктік. Онда ΔACH ∼ ΔCBH ∼ ΔABC және:</p>
+<p class="ru">В ΔABC (∠C = 90°) CH — высота. Тогда ΔACH ∼ ΔCBH ∼ ΔABC и:</p>
+<div class="f">CH² = AH · HB &nbsp;&nbsp;&nbsp; AC² = AB · AH &nbsp;&nbsp;&nbsp; BC² = AB · HB</div>
+<h3>3. Биссектрисаның қасиеті <i class="ru" style="font-size:.9em">/ Свойство биссектрисы</i></h3>
+<p>Үшбұрыштың биссектрисасы қарсы жатқан қабырғаны іргелес екі қабырғаға пропорционал кесінділерге бөледі.</p>
+<p class="ru">Биссектриса треугольника делит противолежащую сторону на отрезки, пропорциональные прилежащим сторонам.</p>
+<div class="f">BD — биссектриса ⇒ AD : DC = AB : BC, &nbsp; AD = AC · AB / (AB + BC)</div>`;
+
+const T4_THEORY=`
+<h3>Есеп шығаруға қажетті формулалар <i class="ru" style="font-size:.9em">/ Формулы для решения задач</i></h3>
+<p><b>Ұқсас фигуралар</b> <i class="ru">/ подобные фигуры</i>:</p>
+<div class="f">P₁ : P = k &nbsp;&nbsp;&nbsp; S₁ : S = k²</div>
+<p><b>Тікбұрышты үшбұрыш, CH — биіктік</b> <i class="ru">/ прямоугольный треугольник, CH — высота</i>:</p>
+<div class="f">CH² = AH · HB &nbsp;&nbsp; AC² = AB · AH &nbsp;&nbsp; BC² = AB · HB &nbsp;&nbsp; S = AB · CH / 2</div>
+<p><b>Биссектриса BD</b> <i class="ru">/ биссектриса BD</i>:</p>
+<div class="f">AD : DC = AB : BC &nbsp;&nbsp;&nbsp; S(ABD) : S(CBD) = AB : BC</div>
+<p>Ортақ биіктігі бар үшбұрыштардың аудандарының қатынасы олардың табандарының қатынасына тең.</p>
+<p class="ru">Отношение площадей треугольников с общей высотой равно отношению их оснований.</p>
+<h3>Шешу жоспары <i class="ru" style="font-size:.9em">/ План решения</i></h3>
+<p>1) Ұқсас үшбұрыштарды табу; 2) k-ны есептеу; 3) қажетті формуланы қолдану; 4) жауапты тексеру.</p>
+<p class="ru">1) Найти подобные треугольники; 2) вычислить k; 3) применить нужную формулу; 4) проверить ответ.</p>`;
+
+const TESTS=[
+/* ------------------------------------------------------------------ 09.12 */
+{id:'t1',date:'2026-12-09',dateStr:'09.12.2026',title:'Үшбұрыштар ұқсастығының белгілері',
+ goals:['9.1.4.17 ұқсас фигуралардың аудандары және ұқсастық коэффициенті арасындағы тәуелділік формуласын білу'],
+ theory:T1_THEORY,
+ v:{
+ 1:[
+  mc('Екі ұқсас үшбұрыштың ұқсастық коэффициенті k = 3. Олардың аудандарының қатынасы неге тең?',['9','3','6','27'],figPair({w1:80,w2:200,sd1:[,,'a'],sd2:[,,'3a']})),
+  mc('Екі ұқсас көпбұрыштың аудандарының қатынасы 16 : 25. Ұқсастық коэффициентін табыңыз.',['4/5','16/25','8/5','256/625']),
+  mc('ΔABC ∼ ΔA₁B₁C₁, AB = 4, A₁B₁ = 12, S(ABC) = 5. A₁B₁C₁ үшбұрышының ауданын табыңыз.',['45','15','60','135'],figPair({w1:80,w2:200,sd1:['4'],sd2:['12'],in1:'S = 5',in2:'S = ?'})),
+  mc('Шаршының қабырғасын 2 есе арттырса, оның ауданы қалай өзгереді?',['4 есе артады','2 есе артады','8 есе артады','өзгермейді'],figRects({w:50,h:50,k:2,b1:'a',b2:'2a'})),
+  mc('Екі ұқсас үшбұрыштың периметрлері 10 см және 15 см. Олардың аудандарының қатынасы неге тең?',['4 : 9','2 : 3','8 : 27','3 : 2']),
+  mc('ABC үшбұрышында DE ∥ AC (D ∈ AB, E ∈ BC), BD : DA = 1 : 2, S(DBE) = 2. ABC үшбұрышының ауданын табыңыз.',['18','6','9','27'],figPar({t:1/3,sIn:'S = 2'})),
+  mc('Екі ұқсас үшбұрыштың аудандары 18 см² және 50 см². Кіші үшбұрыштың бір қабырғасы 6 см. Үлкен үшбұрыштың сәйкес қабырғасын табыңыз.',['10 см','8 см','12 см','15 см']),
+  mc('Екі ұқсас тіктөртбұрыштың аудандары 12 және 108. Кіші тіктөртбұрыштың периметрі 14. Үлкен тіктөртбұрыштың периметрін табыңыз.',['42','28','126','56'],figRects({w:48,h:32,k:3,in1:'S = 12',in2:'S = 108',b1:'P = 14',b2:'P = ?'})),
+  num('ΔABC ∼ ΔKMN, AB = 3, KM = 6, S(ABC) = 7. KMN үшбұрышының ауданын табыңыз.',28,figPair({w1:90,w2:180,n2:['K','M','N'],sd1:['3'],sd2:['6'],in1:'S = 7',in2:'S = ?'})),
+  num('ABC үшбұрышының ауданы 75. DE ∥ AC (D ∈ AB, E ∈ BC), BD = 2, DA = 3. DBE үшбұрышының ауданын табыңыз.',12,figPar({t:.4,BD:'2',DA:'3',sIn:'?',cap:'S(ABC) = 75'}))
+ ],
+ 2:[
+  mc('Екі ұқсас үшбұрыштың ұқсастық коэффициенті k = 4. Олардың аудандарының қатынасы неге тең?',['16','4','8','64'],figPair({w1:60,w2:220,h2:170,sd1:[,,'a'],sd2:[,,'4a']})),
+  mc('Екі ұқсас көпбұрыштың аудандарының қатынасы 9 : 49. Ұқсастық коэффициентін табыңыз.',['3/7','9/49','6/7','81/2401']),
+  mc('ΔABC ∼ ΔA₁B₁C₁, AB = 5, A₁B₁ = 15, S(A₁B₁C₁) = 90. ABC үшбұрышының ауданын табыңыз.',['10','30','45','270'],figPair({w1:75,w2:210,sd1:['5'],sd2:['15'],in1:'S = ?',in2:'S = 90'})),
+  mc('Шаршының қабырғасын 3 есе арттырса, оның ауданы қалай өзгереді?',['9 есе артады','3 есе артады','6 есе артады','27 есе артады'],figRects({w:40,h:40,k:3,b1:'a',b2:'3a'})),
+  mc('Екі ұқсас үшбұрыштың периметрлері 12 см және 20 см. Олардың аудандарының қатынасы неге тең?',['9 : 25','3 : 5','27 : 125','5 : 3']),
+  mc('ABC үшбұрышында DE ∥ AC (D ∈ AB, E ∈ BC), BD : DA = 1 : 3, S(DBE) = 3. ABC үшбұрышының ауданын табыңыз.',['48','12','16','36'],figPar({t:.25,sIn:'S=3'})),
+  mc('Екі ұқсас үшбұрыштың аудандары 27 см² және 75 см². Кіші үшбұрыштың бір қабырғасы 9 см. Үлкен үшбұрыштың сәйкес қабырғасын табыңыз.',['15 см','12 см','18 см','25 см']),
+  mc('Екі ұқсас тіктөртбұрыштың аудандары 20 және 80. Кіші тіктөртбұрыштың периметрі 18. Үлкен тіктөртбұрыштың периметрін табыңыз.',['36','72','54','27'],figRects({w:60,h:40,k:2,in1:'S = 20',in2:'S = 80',b1:'P = 18',b2:'P = ?'})),
+  num('ΔABC ∼ ΔKMN, AB = 2, KM = 10, S(ABC) = 3. KMN үшбұрышының ауданын табыңыз.',75,figPair({w1:50,w2:220,h2:170,n2:['K','M','N'],sd1:['2'],sd2:['10'],in2:'S = ?'})),
+  num('ABC үшбұрышының ауданы 98. DE ∥ AC (D ∈ AB, E ∈ BC), BD = 2, DA = 5. DBE үшбұрышының ауданын табыңыз.',8,figPar({t:2/7,BD:'2',DA:'5',cap:'S(ABC) = 98'}))
+ ],
+ 3:[
+  mc('Екі ұқсас үшбұрыштың ұқсастық коэффициенті k = 5. Олардың аудандарының қатынасы неге тең?',['25','5','10','125'],figPair({w1:50,w2:220,h2:170,sd1:[,,'a'],sd2:[,,'5a']}),
+    R3('Коэффициент подобия двух подобных треугольников k = 5. Чему равно отношение их площадей?','Ұқсас фигуралардың аудандарының қатынасы ұқсастық коэффициентінің квадратына тең: S₁ : S₂ = k² = 5² = 25.','Отношение площадей подобных фигур равно квадрату коэффициента подобия: S₁ : S₂ = k² = 5² = 25.')),
+  mc('Екі ұқсас көпбұрыштың аудандарының қатынасы 4 : 81. Ұқсастық коэффициентін табыңыз.',['2/9','4/81','4/9','2/81'],null,
+    R3('Отношение площадей двух подобных многоугольников 4 : 81. Найдите коэффициент подобия.','k² = 4/81, демек k = √(4/81) = 2/9.','k² = 4/81, значит k = √(4/81) = 2/9.')),
+  mc('ΔABC ∼ ΔA₁B₁C₁, AB = 6, A₁B₁ = 12, S(ABC) = 9. A₁B₁C₁ үшбұрышының ауданын табыңыз.',['36','18','72','27'],figPair({w1:100,w2:200,sd1:['6'],sd2:['12'],in1:'S = 9',in2:'S = ?'}),
+    R3('ΔABC ∼ ΔA₁B₁C₁, AB = 6, A₁B₁ = 12, S(ABC) = 9. Найдите площадь треугольника A₁B₁C₁.','k = A₁B₁ : AB = 12 : 6 = 2. S(A₁B₁C₁) = k² · S(ABC) = 4 · 9 = 36.','k = A₁B₁ : AB = 12 : 6 = 2. S(A₁B₁C₁) = k² · S(ABC) = 4 · 9 = 36.')),
+  mc('Шаршының қабырғасын 4 есе арттырса, оның ауданы қалай өзгереді?',['16 есе артады','4 есе артады','8 есе артады','64 есе артады'],figRects({w:34,h:34,k:4,b1:'a',b2:'4a'}),
+    R3('Как изменится площадь квадрата, если его сторону увеличить в 4 раза?','Жаңа шаршы бастапқы шаршыға ұқсас, k = 4. Ауданы k² = 16 есе артады: (4a)² = 16a².','Новый квадрат подобен исходному, k = 4. Площадь увеличится в k² = 16 раз: (4a)² = 16a².',['увеличится в 16 раз','увеличится в 4 раза','увеличится в 8 раз','увеличится в 64 раза'])),
+  mc('Екі ұқсас үшбұрыштың периметрлері 6 см және 14 см. Олардың аудандарының қатынасы неге тең?',['9 : 49','3 : 7','27 : 343','7 : 3'],null,
+    R3('Периметры двух подобных треугольников 6 см и 14 см. Чему равно отношение их площадей?','Периметрлердің қатынасы ұқсастық коэффициентіне тең: k = 6 : 14 = 3 : 7. Аудандардың қатынасы: k² = 9 : 49.','Отношение периметров равно коэффициенту подобия: k = 6 : 14 = 3 : 7. Отношение площадей: k² = 9 : 49.')),
+  mc('ABC үшбұрышында DE ∥ AC (D ∈ AB, E ∈ BC), BD : DA = 2 : 1, S(DBE) = 8. ABC үшбұрышының ауданын табыңыз.',['18','12','24','27'],figPar({t:2/3,sIn:'S = 8'}),
+    R3('В треугольнике ABC DE ∥ AC (D ∈ AB, E ∈ BC), BD : DA = 2 : 1, S(DBE) = 8. Найдите площадь треугольника ABC.','DE ∥ AC болғандықтан ΔDBE ∼ ΔABC (∠B ортақ, сәйкес бұрыштар тең). BA : BD = 3 : 2, k = 3/2. S(ABC) = (3/2)² · 8 = 9/4 · 8 = 18.','Так как DE ∥ AC, то ΔDBE ∼ ΔABC (∠B общий, соответственные углы равны). BA : BD = 3 : 2, k = 3/2. S(ABC) = (3/2)² · 8 = 9/4 · 8 = 18.')),
+  mc('Екі ұқсас үшбұрыштың аудандары 32 см² және 72 см². Кіші үшбұрыштың бір қабырғасы 8 см. Үлкен үшбұрыштың сәйкес қабырғасын табыңыз.',['12 см','10 см','16 см','18 см'],null,
+    R3('Площади двух подобных треугольников 32 см² и 72 см². Одна сторона меньшего треугольника 8 см. Найдите соответствующую сторону большего треугольника.','k² = 72 : 32 = 9/4, k = 3/2. Ізделетін қабырға: 8 · 3/2 = 12 см.','k² = 72 : 32 = 9/4, k = 3/2. Искомая сторона: 8 · 3/2 = 12 см.',['12 см','10 см','16 см','18 см'])),
+  mc('Екі ұқсас тіктөртбұрыштың аудандары 15 және 60. Кіші тіктөртбұрыштың периметрі 16. Үлкен тіктөртбұрыштың периметрін табыңыз.',['32','64','48','24'],figRects({w:60,h:40,k:2,in1:'S = 15',in2:'S = 60',b1:'P = 16',b2:'P = ?'}),
+    R3('Площади двух подобных прямоугольников 15 и 60. Периметр меньшего прямоугольника 16. Найдите периметр большего прямоугольника.','k² = 60 : 15 = 4, k = 2. Периметрлердің қатынасы k-ға тең: P₂ = 2 · 16 = 32.','k² = 60 : 15 = 4, k = 2. Отношение периметров равно k: P₂ = 2 · 16 = 32.')),
+  num('ΔABC ∼ ΔKMN, AB = 4, KM = 6, S(ABC) = 20. KMN үшбұрышының ауданын табыңыз.',45,figPair({w1:120,w2:180,n2:['K','M','N'],sd1:['4'],sd2:['6'],in1:'S = 20',in2:'S = ?'}),
+    R3('ΔABC ∼ ΔKMN, AB = 4, KM = 6, S(ABC) = 20. Найдите площадь треугольника KMN.','k = KM : AB = 6 : 4 = 3/2. S(KMN) = (3/2)² · 20 = 9/4 · 20 = 45.','k = KM : AB = 6 : 4 = 3/2. S(KMN) = (3/2)² · 20 = 9/4 · 20 = 45.')),
+  num('ABC үшбұрышының ауданы 64. DE ∥ AC (D ∈ AB, E ∈ BC), BD = 3, DA = 5. DBE үшбұрышының ауданын табыңыз.',9,figPar({t:3/8,BD:'3',DA:'5',sIn:'?',cap:'S(ABC) = 64'}),
+    R3('Площадь треугольника ABC равна 64. DE ∥ AC (D ∈ AB, E ∈ BC), BD = 3, DA = 5. Найдите площадь треугольника DBE.','BA = 3 + 5 = 8. ΔDBE ∼ ΔABC, k = BD : BA = 3/8. S(DBE) = (3/8)² · 64 = 9/64 · 64 = 9.','BA = 3 + 5 = 8. ΔDBE ∼ ΔABC, k = BD : BA = 3/8. S(DBE) = (3/8)² · 64 = 9/64 · 64 = 9.'))
+ ]}
+},
+/* ------------------------------------------------------------------ 11.12 */
+{id:'t2',date:'2026-12-11',dateStr:'11.12.2026',title:'Ұқсас фигуралар және олардың қасиеттері. Үшбұрыштар ұқсастығының белгілері',
+ goals:['9.1.4.17 ұқсас фигуралардың аудандары және ұқсастық коэффициенті арасындағы тәуелділік формуласын білу'],
+ theory:T2_THEORY,
+ v:{
+ 1:[
+  mc('Ұқсас үшбұрыштардың сәйкес бұрыштары туралы қай тұжырым дұрыс?',['Сәйкес бұрыштары тең','Сәйкес бұрыштары пропорционал, бірақ тең емес','Сәйкес бұрыштарының қосындысы 180°','Сәйкес бұрыштары әртүрлі']),
+  mc('Үшбұрыштар ұқсастығының I белгісі қалай тұжырымдалады?',['Бір үшбұрыштың екі бұрышы екінші үшбұрыштың екі бұрышына сәйкесінше тең болса, үшбұрыштар ұқсас','Бір үшбұрыштың екі қабырғасы екінші үшбұрыштың екі қабырғасына тең болса, үшбұрыштар ұқсас','Бір бұрыштары тең болса, үшбұрыштар ұқсас','Периметрлері тең болса, үшбұрыштар ұқсас']),
+  mc('Суреттегі ABC және MNK үшбұрыштары ұқсас па?',['Иә, I белгі бойынша (екі бұрыш)','Иә, III белгі бойынша (үш қабырға)','Жоқ, ұқсас емес','Анықтау мүмкін емес'],figPair({s1:shA(50,60),w1:130,w2:180,n2:['M','N','K'],an1:['50°','70°',''],an2:['50°','','60°']})),
+  mc('Қабырғалары 3, 4, 5 және 6, 8, 10 болатын үшбұрыштар ұқсас. Ұқсастық коэффициентін табыңыз (үлкен үшбұрыштың кіші үшбұрышқа қатынасы).',['2','3','4','1,5'],figPair({s1:shS(3,4,5),w1:105,w2:200,h2:170,n2:['D','E','F'],sd1:['3','4','5'],sd2:['6','8','10']})),
+  mc('ΔABC ∼ ΔA₁B₁C₁, AB = 6, BC = 8, A₁B₁ = 9. B₁C₁ қабырғасын табыңыз.',['12','10','11','16'],figPair({w1:120,w2:180,sd1:['6','8'],sd2:['9','?']})),
+  mc('ΔABC-да AB = 4, AC = 6, ∠A = 40°; ΔDEF-те DE = 6, DF = 9, ∠D = 40°. Бұл үшбұрыштар ұқсастықтың қай белгісі бойынша ұқсас?',['II белгі (екі қабырға және олардың арасындағы бұрыш)','I белгі (екі бұрыш)','III белгі (үш қабырға)','Ұқсас емес'],figPair({s1:shS(4,3.9,6),w1:120,w2:180,n2:['D','E','F'],sd1:['4','','6'],sd2:['6','','9'],an1:['40°'],an2:['40°']})),
+  mc('Екі ұқсас үшбұрыштың периметрлері 18 және 27. Кіші үшбұрыштың ауданы 16. Үлкен үшбұрыштың ауданын табыңыз.',['36','24','54','81']),
+  mc('ABCD трапециясында (BC ∥ AD) диагональдары O нүктесінде қиылысады. BC = 3, AD = 6, S(BOC) = 4. AOD үшбұрышының ауданын табыңыз.',['16','8','12','24'],figTrap({r:.5,BC:'3',AD:'6',s1:'S = 4',s2:'S = ?'})),
+  num('ΔABC ∼ ΔMNK, AB = 5, BC = 7, AC = 9, MN = 10. MNK үшбұрышының периметрін табыңыз.',42,figPair({s1:shS(5,7,9),w1:110,w2:200,n2:['M','N','K'],sd1:['5','7','9'],sd2:['10']})),
+  num('Екі ұқсас үшбұрыштың аудандары 25 және 64. Кіші үшбұрыштың бір қабырғасы 10. Үлкен үшбұрыштың сәйкес қабырғасын табыңыз.',16)
+ ],
+ 2:[
+  mc('Ұқсас үшбұрыштардың сәйкес қабырғалары қандай болады?',['Пропорционал','Тең','Қосындылары тең','Өзара перпендикуляр']),
+  mc('Үшбұрыштар ұқсастығының III белгісі қалай тұжырымдалады?',['Бір үшбұрыштың үш қабырғасы екінші үшбұрыштың үш қабырғасына пропорционал болса, үшбұрыштар ұқсас','Бір үшбұрыштың бір қабырғасы екінші үшбұрыштың бір қабырғасына тең болса, үшбұрыштар ұқсас','Екі үшбұрыштың аудандары тең болса, үшбұрыштар ұқсас','Екі үшбұрыштың бір бұрышы тең болса, үшбұрыштар ұқсас']),
+  mc('Суреттегі ABC және MNK үшбұрыштары ұқсас па?',['Иә, I белгі бойынша (екі бұрыш)','Иә, III белгі бойынша (үш қабырға)','Жоқ, ұқсас емес','Анықтау мүмкін емес'],figPair({s1:shA(45,70),w1:130,w2:180,n2:['M','N','K'],an1:['45°','65°',''],an2:['45°','','70°']})),
+  mc('Қабырғалары 5, 6, 7 және 15, 18, 21 болатын үшбұрыштар ұқсас. Ұқсастық коэффициентін табыңыз (үлкен үшбұрыштың кіші үшбұрышқа қатынасы).',['3','2','4','1/3'],figPair({s1:shS(5,6,7),w1:80,w2:220,h2:170,n2:['D','E','F'],sd1:['5','6','7'],sd2:['15','18','21']})),
+  mc('ΔABC ∼ ΔA₁B₁C₁, AB = 4, BC = 10, A₁B₁ = 6. B₁C₁ қабырғасын табыңыз.',['15','12','14','20'],figPair({s1:shS(4,10,11),w1:120,w2:180,sd1:['4','10'],sd2:['6','?']})),
+  mc('ΔABC-да AB = 4, BC = 5, AC = 6; ΔDEF-те DE = 8, EF = 10, DF = 12. Бұл үшбұрыштар ұқсастықтың қай белгісі бойынша ұқсас?',['III белгі (үш қабырға)','I белгі (екі бұрыш)','II белгі (екі қабырға және олардың арасындағы бұрыш)','Ұқсас емес'],figPair({s1:shS(4,5,6),w1:110,w2:200,n2:['D','E','F'],sd1:['4','5','6'],sd2:['8','10','12']})),
+  mc('Екі ұқсас үшбұрыштың периметрлері 20 және 30. Кіші үшбұрыштың ауданы 12. Үлкен үшбұрыштың ауданын табыңыз.',['27','18','36','45']),
+  mc('ABCD трапециясында (BC ∥ AD) диагональдары O нүктесінде қиылысады. BC = 2, AD = 6, S(BOC) = 3. AOD үшбұрышының ауданын табыңыз.',['27','9','18','36'],figTrap({r:1/3,BC:'2',AD:'6',s1:'3',s2:'S = ?'})),
+  num('ΔABC ∼ ΔMNK, AB = 4, BC = 6, AC = 8, MN = 12. MNK үшбұрышының периметрін табыңыз.',54,figPair({s1:shS(4,6,8),w1:90,w2:220,h2:170,n2:['M','N','K'],sd1:['4','6','8'],sd2:['12']})),
+  num('Екі ұқсас үшбұрыштың аудандары 9 және 49. Кіші үшбұрыштың бір қабырғасы 6. Үлкен үшбұрыштың сәйкес қабырғасын табыңыз.',14)
+ ],
+ 3:[
+  mc('Ұқсастық коэффициенті деп нені айтады?',['Ұқсас фигуралардың сәйкес қабырғаларының қатынасын','Сәйкес бұрыштарының қатынасын','Аудандарының айырмасын','Периметрлерінің қосындысын'],null,
+    R3('Что называют коэффициентом подобия?','Ұқсастық коэффициенті k — ұқсас фигуралардың сәйкес қабырғаларының (сызықтық өлшемдерінің) қатынасы: k = A₁B₁ : AB.','Коэффициент подобия k — отношение соответствующих сторон (линейных размеров) подобных фигур: k = A₁B₁ : AB.',['Отношение соответствующих сторон подобных фигур','Отношение соответствующих углов','Разность площадей','Сумму периметров'])),
+  mc('Үшбұрыштар ұқсастығының II белгісі қалай тұжырымдалады?',['Бір үшбұрыштың екі қабырғасы екінші үшбұрыштың екі қабырғасына пропорционал және олардың арасындағы бұрыштары тең болса, үшбұрыштар ұқсас','Бір үшбұрыштың екі бұрышы екінші үшбұрыштың екі бұрышына тең болса, үшбұрыштар ұқсас','Екі қабырғасы пропорционал болса (бұрышқа қарамастан), үшбұрыштар ұқсас','Бір қабырғасы және бір бұрышы тең болса, үшбұрыштар ұқсас'],null,
+    R3('Как формулируется II признак подобия треугольников?','II белгі: a₁ : a = b₁ : b және олардың арасындағы бұрыштар тең болса, үшбұрыштар ұқсас. Екінші тұжырым — I белгі; үшінші және төртінші тұжырымдар жеткіліксіз.','II признак: если a₁ : a = b₁ : b и углы между этими сторонами равны, треугольники подобны. Второе утверждение — I признак; третье и четвёртое недостаточны.',['Две стороны одного треугольника пропорциональны двум сторонам другого и углы между ними равны','Два угла одного треугольника равны двум углам другого','Две стороны пропорциональны (независимо от угла)','Равны одна сторона и один угол'])),
+  mc('Суреттегі ABC және MNK үшбұрыштары ұқсас па?',['Жоқ, ұқсас емес','Иә, I белгі бойынша','Иә, II белгі бойынша','Иә, III белгі бойынша'],figPair({s1:shA(30,70),s2:shA(30,60),w1:150,w2:180,n2:['M','N','K'],an1:['30°','80°',''],an2:['30°','','60°']}),
+    R3('Подобны ли треугольники ABC и MNK на рисунке?','∠C = 180° − 30° − 80° = 70°; ∠N = 180° − 30° − 60° = 90°. ΔABC бұрыштары: 30°, 80°, 70°; ΔMNK бұрыштары: 30°, 90°, 60°. Тек бір жұп бұрыш тең, сондықтан үшбұрыштар ұқсас емес.','∠C = 180° − 30° − 80° = 70°; ∠N = 180° − 30° − 60° = 90°. Углы ΔABC: 30°, 80°, 70°; углы ΔMNK: 30°, 90°, 60°. Равна только одна пара углов, поэтому треугольники не подобны.',['Нет, не подобны','Да, по I признаку','Да, по II признаку','Да, по III признаку'])),
+  mc('Қабырғалары 2, 3, 4 және 8, 12, 16 болатын үшбұрыштар ұқсас. Ұқсастық коэффициентін табыңыз (үлкен үшбұрыштың кіші үшбұрышқа қатынасы).',['4','2','3','8'],figPair({s1:shS(2,3,4),w1:60,w2:230,h2:170,n2:['D','E','F'],sd1:['2','3','4'],sd2:['8','12','16']}),
+    R3('Треугольники со сторонами 2, 3, 4 и 8, 12, 16 подобны. Найдите коэффициент подобия (отношение большего треугольника к меньшему).','8 : 2 = 12 : 3 = 16 : 4 = 4. Үш қабырғасы пропорционал (III белгі), k = 4.','8 : 2 = 12 : 3 = 16 : 4 = 4. Три стороны пропорциональны (III признак), k = 4.')),
+  mc('ΔABC ∼ ΔA₁B₁C₁, AB = 8, BC = 12, A₁B₁ = 6. B₁C₁ қабырғасын табыңыз.',['9','10','16','8'],figPair({s1:shS(8,12,14),w1:180,w2:135,h1:130,h2:100,sd1:['8','12'],sd2:['6','?']}),
+    R3('ΔABC ∼ ΔA₁B₁C₁, AB = 8, BC = 12, A₁B₁ = 6. Найдите сторону B₁C₁.','k = A₁B₁ : AB = 6 : 8 = 3/4. B₁C₁ = BC · k = 12 · 3/4 = 9.','k = A₁B₁ : AB = 6 : 8 = 3/4. B₁C₁ = BC · k = 12 · 3/4 = 9.')),
+  mc('ΔABC-да AB = 5, AC = 7, ∠A = 60°; ΔDEF-те DE = 10, DF = 14, ∠D = 60°. Бұл үшбұрыштар ұқсастықтың қай белгісі бойынша ұқсас?',['II белгі (екі қабырға және олардың арасындағы бұрыш)','I белгі (екі бұрыш)','III белгі (үш қабырға)','Ұқсас емес'],figPair({s1:shS(5,6.245,7),w1:100,w2:200,h2:170,n2:['D','E','F'],sd1:['5','','7'],sd2:['10','','14'],an1:['60°'],an2:['60°']}),
+    R3('В ΔABC AB = 5, AC = 7, ∠A = 60°; в ΔDEF DE = 10, DF = 14, ∠D = 60°. По какому признаку подобны эти треугольники?','DE : AB = 10 : 5 = 2, DF : AC = 14 : 7 = 2, ∠D = ∠A = 60°. Екі қабырғасы пропорционал, олардың арасындағы бұрыштары тең — II белгі.','DE : AB = 10 : 5 = 2, DF : AC = 14 : 7 = 2, ∠D = ∠A = 60°. Две стороны пропорциональны, углы между ними равны — II признак.',['II признак (две стороны и угол между ними)','I признак (два угла)','III признак (три стороны)','Не подобны'])),
+  mc('Екі ұқсас үшбұрыштың периметрлері 15 және 25. Кіші үшбұрыштың ауданы 18. Үлкен үшбұрыштың ауданын табыңыз.',['50','30','45','75'],null,
+    R3('Периметры двух подобных треугольников 15 и 25. Площадь меньшего треугольника 18. Найдите площадь большего треугольника.','k = 25 : 15 = 5/3. S₂ = k² · S₁ = 25/9 · 18 = 50.','k = 25 : 15 = 5/3. S₂ = k² · S₁ = 25/9 · 18 = 50.')),
+  mc('ABCD трапециясында (BC ∥ AD) диагональдары O нүктесінде қиылысады. BC = 4, AD = 10, S(BOC) = 8. AOD үшбұрышының ауданын табыңыз.',['50','20','40','25'],figTrap({r:.4,BC:'4',AD:'10',s1:'S=8',s2:'S = ?'}),
+    R3('В трапеции ABCD (BC ∥ AD) диагонали пересекаются в точке O. BC = 4, AD = 10, S(BOC) = 8. Найдите площадь треугольника AOD.','BC ∥ AD болғандықтан ∠OBC = ∠ODA, ∠OCB = ∠OAD (айқыш жатқан бұрыштар), демек ΔBOC ∼ ΔDOA (I белгі). k = AD : BC = 10 : 4 = 5/2. S(AOD) = (5/2)² · 8 = 25/4 · 8 = 50.','Так как BC ∥ AD, ∠OBC = ∠ODA, ∠OCB = ∠OAD (накрест лежащие), значит ΔBOC ∼ ΔDOA (I признак). k = AD : BC = 10 : 4 = 5/2. S(AOD) = (5/2)² · 8 = 25/4 · 8 = 50.')),
+  num('ΔABC ∼ ΔMNK, AB = 3, BC = 5, AC = 6, MN = 12. MNK үшбұрышының периметрін табыңыз.',56,figPair({s1:shS(3,5,6),w1:70,w2:230,h2:170,n2:['M','N','K'],sd1:['3','5','6'],sd2:['12']}),
+    R3('ΔABC ∼ ΔMNK, AB = 3, BC = 5, AC = 6, MN = 12. Найдите периметр треугольника MNK.','k = MN : AB = 12 : 3 = 4. P(ABC) = 3 + 5 + 6 = 14. P(MNK) = k · P(ABC) = 4 · 14 = 56.','k = MN : AB = 12 : 3 = 4. P(ABC) = 3 + 5 + 6 = 14. P(MNK) = k · P(ABC) = 4 · 14 = 56.')),
+  num('Екі ұқсас үшбұрыштың аудандары 16 және 36. Кіші үшбұрыштың бір қабырғасы 8. Үлкен үшбұрыштың сәйкес қабырғасын табыңыз.',12,null,
+    R3('Площади двух подобных треугольников 16 и 36. Одна сторона меньшего треугольника 8. Найдите соответствующую сторону большего треугольника.','k² = 36 : 16 = 9/4, k = 3/2. Ізделетін қабырға: 8 · 3/2 = 12.','k² = 36 : 16 = 9/4, k = 3/2. Искомая сторона: 8 · 3/2 = 12.'))
+ ]}
+},
+/* ------------------------------------------------------------------ 18.12 */
+{id:'t3',date:'2026-12-18',dateStr:'18.12.2026',title:'Ұқсас фигуралар және олардың қасиеттері. Үшбұрыштар ұқсастығының белгілері',
+ goals:['9.1.4.14 үшбұрыштар ұқсастығы белгілерін білу және қолдану','9.1.4.15 тікбұрышты үшбұрыштардың ұқсастығын білу және қолдану','9.1.4.16 үшбұрыш биссектрисасының қасиетін білу және қолдану'],
+ theory:T3_THEORY,
+ v:{
+ 1:[
+  mc('Екі тікбұрышты үшбұрыш ұқсас болуы үшін қандай шарт жеткілікті?',['Бір сүйір бұрыштары тең болса','Гипотенузалары тең болса','Бір катеттері тең болса','Периметрлері тең болса']),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — гипотенузаға түсірілген биіктік, AH = 4, HB = 9. CH-ты табыңыз.',['6','5','6,5','13'],figRight({p:4/13,AH:'4',HB:'9',CH:'?'})),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AB = 25, AH = 9. AC катетін табыңыз.',['15','12','16','20'],figRight({p:9/25,AH:'9',AC:'?',AB:'AB = 25'})),
+  mc('ABC үшбұрышында BD — биссектриса, AB = 6, BC = 9, AC = 10. AD кесіндісін табыңыз.',['4','5','6','3'],figBis({l:6,r:9,b:10,lt:'6',tr:'9',ld:'?',base:'AC = 10'})),
+  mc('Үшбұрыш биссектрисасының қасиеті қалай тұжырымдалады?',['Биссектриса қарсы жатқан қабырғаны іргелес екі қабырғаға пропорционал кесінділерге бөледі','Биссектриса қарсы жатқан қабырғаны тең екі бөлікке бөледі','Биссектриса қарсы жатқан қабырғаға перпендикуляр болады','Биссектриса үшбұрышты аудандары тең екі үшбұрышқа бөледі']),
+  mc('ABC үшбұрышында DE ∥ AC (D ∈ AB, E ∈ BC), BD = 4, DA = 2, DE = 6. AC қабырғасын табыңыз.',['9','8','10','12'],figPar({t:2/3,BD:'4',DA:'2',DE:'6',AC:'?'})),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, CH = 12, AH = 9. HB кесіндісін табыңыз.',['16','14','15','18'],figRight({p:9/25,AH:'9',HB:'?',CH:'12'})),
+  mc('ABC үшбұрышында BD — биссектриса, AB = 8, BC = 12, AD = 6. DC кесіндісін табыңыз.',['9','8','10','4'],figBis({l:8,r:12,b:15,lt:'8',tr:'12',ld:'6',dr:'?'})),
+  num('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AH = 2, HB = 8. CH-ты табыңыз.',4,figRight({p:.2,AH:'2',HB:'8',CH:'?'})),
+  num('ABC үшбұрышында BD — биссектриса, AB = 10, BC = 15, AC = 20. AD кесіндісін табыңыз.',8,figBis({l:10,r:15,b:20,lt:'10',tr:'15',ld:'?',base:'AC = 20'}))
+ ],
+ 2:[
+  mc('Тікбұрышты үшбұрыштың тік бұрышының төбесінен гипотенузаға түсірілген биіктік оны қандай екі үшбұрышқа бөледі?',['Берілген үшбұрышқа ұқсас және өзара ұқсас екі үшбұрышқа','Тең екі үшбұрышқа','Екі теңбүйірлі үшбұрышқа','Екі доғал бұрышты үшбұрышқа']),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — гипотенузаға түсірілген биіктік, AH = 3, HB = 12. CH-ты табыңыз.',['6','4','7,5','9'],figRight({p:.2,AH:'3',HB:'12',CH:'?'})),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AB = 16, AH = 4. AC катетін табыңыз.',['8','6','10','12'],figRight({p:.25,AH:'4',AC:'?',AB:'AB = 16'})),
+  mc('ABC үшбұрышында BD — биссектриса, AB = 8, BC = 12, AC = 15. AD кесіндісін табыңыз.',['6','5','7,5','9'],figBis({l:8,r:12,b:15,lt:'8',tr:'12',ld:'?',base:'AC = 15'})),
+  mc('ABC үшбұрышында AD — A бұрышының биссектрисасы (D ∈ BC). BD : DC қатынасы неге тең?',['AB : AC','AC : AB','AB : BC','BC : AC'],figBis({n:['B','A','C','D'],l:6,r:9,b:10})),
+  mc('ABC үшбұрышында DE ∥ AC (D ∈ AB, E ∈ BC), BD = 3, DA = 6, DE = 4. AC қабырғасын табыңыз.',['12','8','10','18'],figPar({t:1/3,BD:'3',DA:'6',DE:'4',AC:'?'})),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, CH = 6, AH = 4. HB кесіндісін табыңыз.',['9','8','10','12'],figRight({p:4/13,AH:'4',HB:'?',CH:'6'})),
+  mc('ABC үшбұрышында BD — биссектриса, AB = 9, BC = 6, AD = 6. DC кесіндісін табыңыз.',['4','3','5','9'],figBis({l:9,r:6,b:10,lt:'9',tr:'6',ld:'6',dr:'?'})),
+  num('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AH = 4, HB = 16. CH-ты табыңыз.',8,figRight({p:.2,AH:'4',HB:'16',CH:'?'})),
+  num('ABC үшбұрышында BD — биссектриса, AB = 7, BC = 14, AC = 12. AD кесіндісін табыңыз.',4,figBis({l:7,r:14,b:12,lt:'7',tr:'14',ld:'?',base:'AC = 12'}))
+ ],
+ 3:[
+  mc('ABC (∠C = 90°) және DEF (∠F = 90°) тікбұрышты үшбұрыштарында ∠A = 35°, ∠E = 55°. Бұл үшбұрыштар ұқсас па?',['Иә, себебі ∠D = 35° = ∠A (сүйір бұрыш бойынша)','Жоқ, ұқсас емес','Иә, III белгі бойынша','Анықтау мүмкін емес'],null,
+    R3('В прямоугольных треугольниках ABC (∠C = 90°) и DEF (∠F = 90°) ∠A = 35°, ∠E = 55°. Подобны ли эти треугольники?','∠D = 90° − ∠E = 90° − 55° = 35° = ∠A. Бір сүйір бұрыштары тең тікбұрышты үшбұрыштар ұқсас.','∠D = 90° − ∠E = 90° − 55° = 35° = ∠A. Прямоугольные треугольники с равным острым углом подобны.',['Да, так как ∠D = 35° = ∠A (по острому углу)','Нет, не подобны','Да, по III признаку','Определить невозможно'])),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — гипотенузаға түсірілген биіктік, AH = 9, HB = 16. CH-ты табыңыз.',['12','10','12,5','15'],figRight({p:9/25,AH:'9',HB:'16',CH:'?'}),
+    R3('В прямоугольном треугольнике ABC ∠C = 90°, CH — высота к гипотенузе, AH = 9, HB = 16. Найдите CH.','ΔACH ∼ ΔCBH, сондықтан AH : CH = CH : HB, яғни CH² = AH · HB = 9 · 16 = 144, CH = 12.','ΔACH ∼ ΔCBH, поэтому AH : CH = CH : HB, т.е. CH² = AH · HB = 9 · 16 = 144, CH = 12.')),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AB = 18, AH = 2. AC катетін табыңыз.',['6','4','9','12'],figRight({p:1/9,AH:'2',AC:'?',AB:'AB = 18'}),
+    R3('В прямоугольном треугольнике ABC ∠C = 90°, CH — высота, AB = 18, AH = 2. Найдите катет AC.','ΔACH ∼ ΔABC (∠A ортақ), сондықтан AC² = AB · AH = 18 · 2 = 36, AC = 6.','ΔACH ∼ ΔABC (∠A общий), поэтому AC² = AB · AH = 18 · 2 = 36, AC = 6.')),
+  mc('ABC үшбұрышында BD — биссектриса, AB = 10, BC = 15, AC = 20. AD кесіндісін табыңыз.',['8','6','10','12'],figBis({l:10,r:15,b:20,lt:'10',tr:'15',ld:'?',base:'AC = 20'}),
+    R3('В треугольнике ABC BD — биссектриса, AB = 10, BC = 15, AC = 20. Найдите отрезок AD.','Биссектриса қасиеті: AD : DC = AB : BC = 10 : 15 = 2 : 3. AD = 20 · 2/5 = 8.','Свойство биссектрисы: AD : DC = AB : BC = 10 : 15 = 2 : 3. AD = 20 · 2/5 = 8.')),
+  mc('ABC тікбұрышты үшбұрышында (∠C = 90°) CH — биіктік. AC катеті үшін қай формула дұрыс?',['AC² = AB · AH','AC² = AH · HB','AC = AB · AH','AC² = AB² + AH²'],figRight({p:.36}),
+    R3('В прямоугольном треугольнике ABC (∠C = 90°) CH — высота. Какая формула для катета AC верна?','ΔACH ∼ ΔABC (∠A ортақ, екеуі де тікбұрышты), сондықтан AC : AB = AH : AC, яғни AC² = AB · AH. Катет — гипотенуза мен осы катеттің гипотенузадағы проекциясының орта пропорционалы.','ΔACH ∼ ΔABC (∠A общий, оба прямоугольные), поэтому AC : AB = AH : AC, т.е. AC² = AB · AH. Катет — среднее пропорциональное между гипотенузой и проекцией этого катета на гипотенузу.')),
+  mc('ABC үшбұрышында DE ∥ AC (D ∈ AB, E ∈ BC), BD = 5, DA = 3, AC = 16. DE кесіндісін табыңыз.',['10','8','12','6'],figPar({t:5/8,BD:'5',DA:'3',DE:'?',AC:'16'}),
+    R3('В треугольнике ABC DE ∥ AC (D ∈ AB, E ∈ BC), BD = 5, DA = 3, AC = 16. Найдите отрезок DE.','ΔDBE ∼ ΔABC, k = BD : BA = 5 : 8. DE = AC · 5/8 = 16 · 5/8 = 10.','ΔDBE ∼ ΔABC, k = BD : BA = 5 : 8. DE = AC · 5/8 = 16 · 5/8 = 10.')),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, CH = 10, HB = 20. AH кесіндісін табыңыз.',['5','4','8','10'],figRight({p:.2,AH:'?',HB:'20',CH:'10'}),
+    R3('В прямоугольном треугольнике ABC ∠C = 90°, CH — высота, CH = 10, HB = 20. Найдите отрезок AH.','CH² = AH · HB ⇒ AH = CH² : HB = 100 : 20 = 5.','CH² = AH · HB ⇒ AH = CH² : HB = 100 : 20 = 5.')),
+  mc('ABC үшбұрышында BD — биссектриса, AB = 14, BC = 21, DC = 12. AD кесіндісін табыңыз.',['8','6','9','10'],figBis({l:14,r:21,b:20,lt:'14',tr:'21',ld:'?',dr:'12'}),
+    R3('В треугольнике ABC BD — биссектриса, AB = 14, BC = 21, DC = 12. Найдите отрезок AD.','AD : DC = AB : BC = 14 : 21 = 2 : 3. AD = 12 · 2/3 = 8.','AD : DC = AB : BC = 14 : 21 = 2 : 3. AD = 12 · 2/3 = 8.')),
+  num('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AH = 1, HB = 9. CH-ты табыңыз.',3,figRight({p:.1,AH:'1',HB:'9',CH:'?'}),
+    R3('В прямоугольном треугольнике ABC ∠C = 90°, CH — высота, AH = 1, HB = 9. Найдите CH.','CH² = AH · HB = 1 · 9 = 9, CH = 3.','CH² = AH · HB = 1 · 9 = 9, CH = 3.')),
+  num('ABC үшбұрышында BD — биссектриса, AB = 9, BC = 12, AC = 14. AD кесіндісін табыңыз.',6,figBis({l:9,r:12,b:14,lt:'9',tr:'12',ld:'?',base:'AC = 14'}),
+    R3('В треугольнике ABC BD — биссектриса, AB = 9, BC = 12, AC = 14. Найдите отрезок AD.','AD : DC = 9 : 12 = 3 : 4. AD = 14 · 3/7 = 6.','AD : DC = 9 : 12 = 3 : 4. AD = 14 · 3/7 = 6.'))
+ ]}
+},
+/* ------------------------------------------------------------------ 25.12 */
+{id:'t4',date:'2026-12-25',dateStr:'25.12.2026',title:'Есептер шығару',
+ goals:['9.1.4.15 тікбұрышты үшбұрыштардың ұқсастығын білу және қолдану','9.1.4.16 үшбұрыш биссектрисасының қасиетін білу және қолдану','9.1.4.17 ұқсас фигуралардың аудандары және ұқсастық коэффициенті арасындағы тәуелділік формуласын білу'],
+ theory:T4_THEORY,
+ v:{
+ 1:[
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AH = 4, HB = 16. AC катетін табыңыз.',['4√5','8','4√3','10'],figRight({p:.2,AH:'4',HB:'16',AC:'?'})),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AH = 4, HB = 9. ACH және CBH үшбұрыштарының аудандарының қатынасын табыңыз.',['4 : 9','2 : 3','16 : 81','1 : 1'],figRight({p:4/13,AH:'4',HB:'9'})),
+  mc('ABC үшбұрышында BD — биссектриса, AB = 5, BC = 7, AC = 6. AD кесіндісін табыңыз.',['2,5','2','3','3,5'],figBis({l:5,r:7,b:6,lt:'5',tr:'7',ld:'?',base:'AC = 6'})),
+  mc('ABC үшбұрышында BD — биссектриса, AB : BC = 3 : 5, AC = 16. DC кесіндісін табыңыз.',['10','6','8','12'],figBis({l:9,r:15,b:16,dr:'?',base:'AC = 16',cap:'AB : BC = 3 : 5'})),
+  mc('ABC үшбұрышында BD — биссектриса, AB = 6, BC = 10. ABD және CBD үшбұрыштарының аудандарының қатынасын табыңыз.',['3 : 5','9 : 25','5 : 3','1 : 1'],figBis({l:6,r:10,b:12,lt:'6',tr:'10'})),
+  mc('Тікбұрышты үшбұрыштың катеттері 3 және 4. Оған ұқсас тікбұрышты үшбұрыштың гипотенузасы 15. Екінші үшбұрыштың ауданын табыңыз.',['54','18','36','81'],figRPair({a:3,b:4,sc:22,k:2,l1:['3','4',''],l2:['','','15']})),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AC = 6, AB = 10. AH кесіндісін табыңыз.',['3,6','4','6,4','4,8'],figRight({p:.36,AH:'?',AC:'6',AB:'AB = 10'})),
+  mc('ABC үшбұрышының ауданы 40, BD — биссектриса, AB = 6, BC = 10. ABD үшбұрышының ауданын табыңыз.',['15','16','20','25'],figBis({l:6,r:10,b:12,lt:'6',tr:'10',sl:'?',cap:'S(ABC) = 40'})),
+  num('Екі ұқсас тікбұрышты үшбұрыштың аудандары 24 және 96. Кіші үшбұрыштың гипотенузасы 10. Үлкен үшбұрыштың гипотенузасын табыңыз.',20,figRPair({a:6,b:8,sc:11,k:2,l1:['','','10'],l2:['','','?']})),
+  num('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AH = 9, HB = 16. ABC үшбұрышының ауданын табыңыз.',150,figRight({p:9/25,AH:'9',HB:'16'}))
+ ],
+ 2:[
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AH = 2, HB = 8. AC катетін табыңыз.',['2√5','4','2√3','5'],figRight({p:.2,AH:'2',HB:'8',AC:'?'})),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AH = 1, HB = 4. ACH және CBH үшбұрыштарының аудандарының қатынасын табыңыз.',['1 : 4','1 : 2','1 : 16','2 : 1'],figRight({p:.2,AH:'1',HB:'4'})),
+  mc('ABC үшбұрышында BD — биссектриса, AB = 4, BC = 6, AC = 7,5. AD кесіндісін табыңыз.',['3','3,5','4','4,5'],figBis({l:4,r:6,b:7.5,lt:'4',tr:'6',ld:'?',base:'AC = 7,5'})),
+  mc('ABC үшбұрышында BD — биссектриса, AB : BC = 2 : 3, AC = 20. AD кесіндісін табыңыз.',['8','10','12','6'],figBis({l:10,r:15,b:20,ld:'?',base:'AC = 20',cap:'AB : BC = 2 : 3'})),
+  mc('ABC үшбұрышында BD — биссектриса, AB = 4, BC = 12. ABD және CBD үшбұрыштарының аудандарының қатынасын табыңыз.',['1 : 3','1 : 9','3 : 1','1 : 1'],figBis({l:4,r:12,b:10,lt:'4',tr:'12'})),
+  mc('Тікбұрышты үшбұрыштың катеттері 6 және 8. Оған ұқсас тікбұрышты үшбұрыштың гипотенузасы 5. Екінші үшбұрыштың ауданын табыңыз.',['6','12','24','3'],figRPair({a:6,b:8,sc:20,k:.5,l1:['6','8',''],l2:['','','5']})),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AC = 12, AB = 20. AH кесіндісін табыңыз.',['7,2','8','9,6','12,8'],figRight({p:.36,AH:'?',AC:'12',AB:'AB = 20'})),
+  mc('ABC үшбұрышының ауданы 60, BD — биссектриса, AB = 8, BC = 12. ABD үшбұрышының ауданын табыңыз.',['24','30','36','20'],figBis({l:8,r:12,b:15,lt:'8',tr:'12',sl:'?',cap:'S(ABC) = 60'})),
+  num('Екі ұқсас тікбұрышты үшбұрыштың аудандары 6 және 54. Кіші үшбұрыштың гипотенузасы 5. Үлкен үшбұрыштың гипотенузасын табыңыз.',15,figRPair({a:3,b:4,sc:16,k:3,l1:['','','5'],l2:['','','?']})),
+  num('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AH = 4, HB = 9. ABC үшбұрышының ауданын табыңыз.',39,figRight({p:4/13,AH:'4',HB:'9'}))
+ ],
+ 3:[
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AH = 3, HB = 9. AC катетін табыңыз.',['6','3√3','9','4√3'],figRight({p:.25,AH:'3',HB:'9',AC:'?'}),
+    R3('В прямоугольном треугольнике ABC ∠C = 90°, CH — высота, AH = 3, HB = 9. Найдите катет AC.','AB = AH + HB = 12. AC² = AB · AH = 12 · 3 = 36, AC = 6.','AB = AH + HB = 12. AC² = AB · AH = 12 · 3 = 36, AC = 6.')),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AH = 9, HB = 4. ACH және CBH үшбұрыштарының аудандарының қатынасын табыңыз.',['9 : 4','3 : 2','81 : 16','4 : 9'],figRight({p:9/13,AH:'9',HB:'4'}),
+    R3('В прямоугольном треугольнике ABC ∠C = 90°, CH — высота, AH = 9, HB = 4. Найдите отношение площадей треугольников ACH и CBH.','ACH және CBH үшбұрыштарының биіктігі ортақ (CH), сондықтан S(ACH) : S(CBH) = AH : HB = 9 : 4. Тексеру: CH = √(9 · 4) = 6, ΔACH ∼ ΔCBH, k = AH : CH = 9 : 6 = 3/2, k² = 9/4.','У треугольников ACH и CBH общая высота CH, поэтому S(ACH) : S(CBH) = AH : HB = 9 : 4. Проверка: CH = √(9 · 4) = 6, ΔACH ∼ ΔCBH, k = AH : CH = 9 : 6 = 3/2, k² = 9/4.')),
+  mc('ABC үшбұрышында BD — биссектриса, AB = 6, BC = 9, AC = 5. AD кесіндісін табыңыз.',['2','2,5','3','1,5'],figBis({l:6,r:9,b:5,lt:'6',tr:'9',ld:'?',base:'AC = 5'}),
+    R3('В треугольнике ABC BD — биссектриса, AB = 6, BC = 9, AC = 5. Найдите отрезок AD.','AD : DC = AB : BC = 6 : 9 = 2 : 3. AD = 5 · 2/5 = 2.','AD : DC = AB : BC = 6 : 9 = 2 : 3. AD = 5 · 2/5 = 2.')),
+  mc('ABC үшбұрышында BD — биссектриса, AB : BC = 4 : 5, AC = 18. DC кесіндісін табыңыз.',['10','8','9','12'],figBis({l:12,r:15,b:18,dr:'?',base:'AC = 18',cap:'AB : BC = 4 : 5'}),
+    R3('В треугольнике ABC BD — биссектриса, AB : BC = 4 : 5, AC = 18. Найдите отрезок DC.','AD : DC = 4 : 5, барлығы 9 бөлік. Бір бөлік = 18 : 9 = 2. DC = 5 · 2 = 10.','AD : DC = 4 : 5, всего 9 частей. Одна часть = 18 : 9 = 2. DC = 5 · 2 = 10.')),
+  mc('ABC үшбұрышында BD — биссектриса, AB = 5, BC = 15. ABD және CBD үшбұрыштарының аудандарының қатынасын табыңыз.',['1 : 3','1 : 9','1 : 5','3 : 1'],figBis({l:5,r:15,b:12,lt:'5',tr:'15'}),
+    R3('В треугольнике ABC BD — биссектриса, AB = 5, BC = 15. Найдите отношение площадей треугольников ABD и CBD.','ABD және CBD үшбұрыштарының B төбесінен түсірілген биіктігі ортақ, сондықтан S(ABD) : S(CBD) = AD : DC = AB : BC = 5 : 15 = 1 : 3.','У треугольников ABD и CBD общая высота из вершины B, поэтому S(ABD) : S(CBD) = AD : DC = AB : BC = 5 : 15 = 1 : 3.')),
+  mc('Тікбұрышты үшбұрыштың катеттері 5 және 12. Оған ұқсас тікбұрышты үшбұрыштың гипотенузасы 26. Екінші үшбұрыштың ауданын табыңыз.',['120','60','240','90'],figRPair({a:5,b:12,sc:11,k:2,l1:['5','12',''],l2:['','','26']}),
+    R3('Катеты прямоугольного треугольника 5 и 12. Гипотенуза подобного ему прямоугольного треугольника 26. Найдите площадь второго треугольника.','Бірінші үшбұрыштың гипотенузасы: √(25 + 144) = 13. k = 26 : 13 = 2. S₁ = 5 · 12 / 2 = 30. S₂ = k² · S₁ = 4 · 30 = 120.','Гипотенуза первого треугольника: √(25 + 144) = 13. k = 26 : 13 = 2. S₁ = 5 · 12 / 2 = 30. S₂ = k² · S₁ = 4 · 30 = 120.')),
+  mc('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AC = 15, AB = 25. AH кесіндісін табыңыз.',['9','10','12','16'],figRight({p:.36,AH:'?',AC:'15',AB:'AB = 25'}),
+    R3('В прямоугольном треугольнике ABC ∠C = 90°, CH — высота, AC = 15, AB = 25. Найдите отрезок AH.','AC² = AB · AH ⇒ AH = AC² : AB = 225 : 25 = 9.','AC² = AB · AH ⇒ AH = AC² : AB = 225 : 25 = 9.')),
+  mc('ABC үшбұрышының ауданы 45, BD — биссектриса, AB = 4, BC = 5. ABD үшбұрышының ауданын табыңыз.',['20','25','18','15'],figBis({l:4,r:5,b:6,lt:'4',tr:'5',sl:'?',cap:'S(ABC) = 45'}),
+    R3('Площадь треугольника ABC равна 45, BD — биссектриса, AB = 4, BC = 5. Найдите площадь треугольника ABD.','S(ABD) : S(CBD) = AB : BC = 4 : 5, барлығы 9 бөлік. S(ABD) = 45 · 4/9 = 20.','S(ABD) : S(CBD) = AB : BC = 4 : 5, всего 9 частей. S(ABD) = 45 · 4/9 = 20.')),
+  num('Екі ұқсас тікбұрышты үшбұрыштың аудандары 10 және 90. Кіші үшбұрыштың гипотенузасы 4. Үлкен үшбұрыштың гипотенузасын табыңыз.',12,figRPair({a:3,b:4,sc:16,k:3,l1:['','','4'],l2:['','','?']}),
+    R3('Площади двух подобных прямоугольных треугольников 10 и 90. Гипотенуза меньшего треугольника 4. Найдите гипотенузу большего треугольника.','k² = 90 : 10 = 9, k = 3. Үлкен үшбұрыштың гипотенузасы: 4 · 3 = 12.','k² = 90 : 10 = 9, k = 3. Гипотенуза большего треугольника: 4 · 3 = 12.')),
+  num('ABC тікбұрышты үшбұрышында ∠C = 90°, CH — биіктік, AH = 4, HB = 16. ABC үшбұрышының ауданын табыңыз.',80,figRight({p:.2,AH:'4',HB:'16'}),
+    R3('В прямоугольном треугольнике ABC ∠C = 90°, CH — высота, AH = 4, HB = 16. Найдите площадь треугольника ABC.','CH² = AH · HB = 64, CH = 8. AB = 4 + 16 = 20. S = AB · CH / 2 = 20 · 8 / 2 = 80.','CH² = AH · HB = 64, CH = 8. AB = 4 + 16 = 20. S = AB · CH / 2 = 20 · 8 / 2 = 80.'))
+ ]}
+}
+];
+
+/* =====================================================================
+   ЖАЛПЫ
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const byId=id=>TESTS.find(t=>t.id===id);
+function show(id){document.querySelectorAll('.screen').forEach(e=>e.hidden=e.id!==id);window.scrollTo(0,0);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const isTeacher=()=>sessionStorage.getItem('t9_teacher')==='1';
+function openTime(t){return new Date(t.date+'T'+String(CFG.OPEN_HOUR).padStart(2,'0')+':00:00').getTime();}
+const isOpen=t=>isTeacher()||Date.now()>=openTime(t);
+const parseNum=s=>{s=String(s||'').trim().replace(/\s/g,'').replace(',','.');if(s.includes('/')){const [a,b]=s.split('/').map(Number);return b?a/b:NaN;}return s===''?NaN:Number(s);};
+const fmtNum=x=>String(x).replace('.',',');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Басты бет ---------- */
+function renderHome(){
+  $('#cards').innerHTML=TESTS.map(t=>{const open=isOpen(t);return `<article class="tcard">
+    <div class="tdate">${t.dateStr}</div><h3>${t.title}</h3>
+    <ul class="goals">${t.goals.map(g=>`<li>${g}</li>`).join('')}</ul>
+    <div class="tbtns">
+      ${open?`<button class="btn" data-start="${t.id}">Тест: 1–2 нұсқа</button>`:`<button class="btn" disabled>Ашылады: ${t.dateStr}, 0${CFG.OPEN_HOUR}:00</button>`}
+      <button class="btn ghost" data-review="${t.id}">3-нұсқа: талдау (мұғалім)</button>
+    </div></article>`;}).join('');
+  $('#teacherState').textContent=isTeacher()?' · Мұғалім режимі қосулы':'';
+  $('#teacherLogin').hidden=isTeacher();
+}
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.start)openStart(b.dataset.start);
+  if(b.dataset.review)needTeacher(()=>openReview(b.dataset.review));});
+$('#teacherLogin').onclick=()=>needTeacher(renderHome);
+
+/* ---------- Құпиясөз ---------- */
+let passCb=null;
+function needTeacher(cb){if(isTeacher())return cb();passCb=cb;$('#passIn').value='';$('#passErr').textContent='';$('#passModal').hidden=false;setTimeout(()=>$('#passIn').focus(),50);}
+function passOk(){if($('#passIn').value===CFG.TEACHER_PASS){sessionStorage.setItem('t9_teacher','1');$('#passModal').hidden=true;const cb=passCb;passCb=null;cb&&cb();}
+  else $('#passErr').textContent='Құпиясөз қате. Неверный пароль.';}
+$('#passOk').onclick=passOk;$('#passIn').addEventListener('keydown',e=>{if(e.key==='Enter')passOk();});
+$('#passCancel').onclick=()=>{$('#passModal').hidden=true;passCb=null;};
+
+/* ---------- Бастапқы терезе ---------- */
+let curT=null;
+function openStart(id){curT=byId(id);if(!isOpen(curT)){renderHome();return;}
+  $('#stTitle').textContent=curT.title;$('#stDate').textContent=curT.dateStr;
+  $('#stGoals').innerHTML=curT.goals.join('<br>');$('#fio').value='';$('#cls').value='';
+  document.querySelectorAll('input[name=var]').forEach(r=>r.checked=false);validateStart();show('start');}
+function validateStart(){const ok=$('#fio').value.trim().length>=3&&$('#cls').value&&document.querySelector('input[name=var]:checked');$('#stNext').disabled=!ok;}
+['input','change'].forEach(ev=>{$('#fio').addEventListener(ev,validateStart);$('#cls').addEventListener(ev,validateStart);});
+document.querySelectorAll('input[name=var]').forEach(r=>r.addEventListener('change',validateStart));
+$('#stBack').onclick=()=>{renderHome();show('home');};
+$('#stNext').onclick=beginQuiz;
+
+/* ---------- Тест ---------- */
+let S=null;
+function beginQuiz(){
+  const v=document.querySelector('input[name=var]:checked').value;
+  S={t:curT,v,fio:$('#fio').value.trim().replace(/\s+/g,' '),cls:$('#cls').value,
+     qs:curT.v[v].map(q=>Object.assign({},q,{order:q.t==='mc'?shuffle(q.o.map((_,i)=>i)):null})),
+     i:0,ans:Array(curT.v[v].length).fill(null),blur:0,start:Date.now(),done:false,tm:null};
+  const key='t9_att_'+curT.id+'_'+S.fio.toLowerCase();S.localAttempt=(+localStorage.getItem(key)||0)+1;localStorage.setItem(key,S.localAttempt);
+  $('#qTitle').textContent=curT.title+' · '+v+'-нұсқа';$('#qWho').textContent=S.fio+', '+S.cls;
+  show('quiz');renderQ();
+}
+function renderQ(){
+  const q=S.qs[S.i],n=S.qs.length;
+  $('#qNum').textContent=`${S.i+1} / ${n}`;$('#progBar').style.width=(S.i/n*100)+'%';
+  $('#qBlur').textContent=S.blur?`Бетті жасыру: ${S.blur} рет (−${S.blur*CFG.PENALTY} балл)`:'';
+  let h=`<div class="qhead">${S.i+1}-сұрақ <span class="tag">${q.t==='mc'?'Бір дұрыс жауапты таңдаңыз':'Сандық жауапты енгізіңіз'}</span></div><div class="qtext">${q.q}</div>`;
+  if(q.fig)h+=`<div class="figbox">${q.fig}</div>`;
+  if(q.t==='mc')h+=`<div class="opts">${q.order.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="ol">${'ABCD'[k]})</span><span>${q.o[oi]}</span></button>`).join('')}</div>`;
+  else h+=`<div class="numbox"><label>Жауабы: <input id="numIn" inputmode="decimal" autocomplete="off" placeholder="сан"></label><p class="hint">Бөлшек сан болса, үтір немесе нүкте қолданыңыз (мысалы: 2,5). Өлшем бірлігін жазбаңыз.</p></div>`;
+  $('#qBody').innerHTML=h;
+  $('#qNext').textContent=S.i===n-1?'Тестті аяқтау':'Келесі →';
+  if(q.t==='num'){const inp=$('#numIn');inp.addEventListener('input',()=>{S.ans[S.i]={val:inp.value};});inp.addEventListener('keydown',e=>{if(e.key==='Enter')nextQ();});setTimeout(()=>inp.focus(),30);}
+  startTimer();
+}
+$('#qBody').addEventListener('click',e=>{if(!S||S.done)return;const b=e.target.closest('.opt');if(!b)return;
+  document.querySelectorAll('#qBody .opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');S.ans[S.i]={oi:+b.dataset.oi};});
+$('#qNext').onclick=()=>nextQ();
+function startTimer(){clearInterval(S.tm);S.deadline=Date.now()+CFG.SEC_PER_Q*1000;tick();S.tm=setInterval(tick,250);}
+function tick(){if(!S||S.done)return;const left=Math.max(0,Math.ceil((S.deadline-Date.now())/1000));
+  const el=$('#timer');el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');el.classList.toggle('low',left<=30);
+  if(left<=0)nextQ();}
+function nextQ(){if(!S||S.done)return;clearInterval(S.tm);
+  if(S.i<S.qs.length-1){S.i++;renderQ();}else finishQuiz();}
+
+/* ---------- Бетті жасыру ---------- */
+document.addEventListener('visibilitychange',()=>{
+  if(!S||S.done||$('#quiz').hidden)return;
+  if(document.hidden){S.blur++;}
+  else{$('#warnText').innerHTML=`Сіз тест бетін жасырдыңыз немесе басқа қойындыға өттіңіз (барлығы: <b>${S.blur}</b> рет).<br>Тест жалғасады, бірақ <b>әр жасырған сайын бағаңыз 1 балға төмендетіледі</b>. Бұл мұғалімге жіберіледі.`;
+    $('#warnModal').hidden=false;$('#qBlur').textContent=`Бетті жасыру: ${S.blur} рет (−${S.blur*CFG.PENALTY} балл)`;}
+});
+$('#warnOk').onclick=()=>{$('#warnModal').hidden=true;};
+window.addEventListener('beforeunload',e=>{if(S&&!S.done&&!$('#quiz').hidden){e.preventDefault();e.returnValue='';}});
+
+/* ---------- Нәтиже ---------- */
+function isRight(q,a){if(!a)return false;if(q.t==='mc')return a.oi===q.a;const x=parseNum(a.val);return isFinite(x)&&Math.abs(x-q.a)<0.011;}
+function finishQuiz(){
+  S.done=true;clearInterval(S.tm);$('#warnModal').hidden=true;
+  const marks=S.qs.map((q,i)=>isRight(q,S.ans[i]));const correct=marks.filter(Boolean).length;
+  const penalty=S.blur*CFG.PENALTY,score=Math.max(0,correct-penalty),max=S.qs.length;
+  const sec=Math.round((Date.now()-S.start)/1000),dur=Math.floor(sec/60)+' мин '+String(sec%60).padStart(2,'0')+' с';
+  const detail=marks.map((m,i)=>`${i+1}${m?'+':'−'}`).join(' ');
+  const answers=S.qs.map((q,i)=>{const a=S.ans[i];if(!a)return `${i+1}: —`;return `${i+1}: `+(q.t==='mc'?q.o[a.oi]:(a.val||'—'));}).join('; ');
+  S.payload={sheet:S.t.dateStr,date:S.t.dateStr,topic:S.t.title,fio:S.fio,cls:S.cls,variant:S.v,correct,penalty,score,max,
+    blurCount:S.blur,blurred:S.blur>0?'Иә':'Жоқ',duration:dur,detail,answers,localAttempt:S.localAttempt,client:new Date().toLocaleString('ru-RU')};
+  $('#rsTitle').textContent=S.t.title+' · '+S.v+'-нұсқа';
+  $('#rsScore').textContent=`${score} / ${max} балл`;
+  $('#rsTable').innerHTML=`<tr><td>Аты-жөні</td><td>${esc(S.fio)}, ${S.cls}</td></tr>
+    <tr><td>Дұрыс жауаптар</td><td>${correct} / ${max}</td></tr>
+    <tr><td>Бетті жасыру</td><td>${S.blur} рет${S.blur?` (−${penalty} балл)`:''}</td></tr>
+    <tr><td>Қорытынды балл</td><td><b>${score} / ${max}</b></td></tr>
+    <tr><td>Жұмсалған уақыт</td><td>${dur}</td></tr>`;
+  $('#rsDots').innerHTML=marks.map((m,i)=>`<span class="${m?'y':'n'}">${i+1}</span>`).join('');
+  show('result');sendResult(S.payload);
+}
+function setStatus(t,c){const s=$('#sendStatus');s.textContent=t;s.className='status'+(c?' '+c:'');}
+async function sendResult(p){
+  $('#rsRetry').hidden=true;
+  if(!/^https:\/\/script\.google\.com\//.test(CFG.SCRIPT_URL)){setStatus('Apps Script сілтемесі көрсетілмеген (CFG.SCRIPT_URL). Нәтиже осы құрылғыда сақталды.','err');savePending(p);return;}
+  setStatus('Нәтиже мұғалімге жіберілуде…');
+  try{await fetch(CFG.SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),keepalive:true});
+    setStatus('✓ Нәтиже мұғалімге жіберілді.','ok');}
+  catch(e){savePending(p);setStatus('Жіберу мүмкін болмады. Интернетті тексеріп, «Қайта жіберу» батырмасын басыңыз.','err');$('#rsRetry').hidden=false;}
+}
+function savePending(p){const a=JSON.parse(localStorage.getItem('t9_pending')||'[]');a.push(p);localStorage.setItem('t9_pending',JSON.stringify(a));}
+async function flushPending(){if(!/^https:\/\/script\.google\.com\//.test(CFG.SCRIPT_URL))return;const a=JSON.parse(localStorage.getItem('t9_pending')||'[]');if(!a.length)return;
+  const rest=[];for(const p of a){try{await fetch(CFG.SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});}catch(e){rest.push(p);}}
+  localStorage.setItem('t9_pending',JSON.stringify(rest));}
+$('#rsRetry').onclick=()=>{const a=JSON.parse(localStorage.getItem('t9_pending')||'[]');localStorage.setItem('t9_pending',JSON.stringify(a.slice(0,-1)));sendResult(S.payload);};
+$('#rsHome').onclick=()=>{S=null;renderHome();show('home');};
+
+/* =====================================================================
+   3-НҰСҚА: ТАЛДАУ
+   ===================================================================== */
+let RV=null;
+function openReview(id){const t=byId(id);RV={t,i:-1,st:t.v[3].map(q=>({order:q.t==='mc'?shuffle(q.o.map((_,i)=>i)):null,wrong:[],solved:false,shown:false}))};
+  $('#rvTitle').textContent=t.dateStr+' · '+t.title;renderReview();show('review');}
+function renderReview(){
+  const t=RV.t,qs=t.v[3];
+  $('#rvChips').innerHTML=`<button data-go="-1" class="${RV.i<0?'on':''}">Теория</button>`+qs.map((_,i)=>`<button data-go="${i}" class="${RV.i===i?'on':''} ${RV.st[i].solved?'done':''}">${i+1}</button>`).join('')+`<button data-home="1">← Басты бет</button>`;
+  if(RV.i<0){$('#rvBody').innerHTML=`<div class="theory"><h2>Қысқаша теория <i class="ru" style="font-size:.8em">/ Краткая теория</i></h2>${t.theory}</div>
+    <div class="actions"><span></span><button class="btn" data-go="0">Тапсырмаларға өту →</button></div>`;return;}
+  const q=qs[RV.i],st=RV.st[RV.i];
+  let h=`<div class="qhead">${RV.i+1}-тапсырма <span class="tag">${q.t==='mc'?'Бір дұрыс жауап / Один верный ответ':'Сандық жауап / Числовой ответ'}</span></div>
+    <div class="qtext">${q.q}</div><div class="ru">${q.qr}</div>`;
+  if(q.fig)h+=`<div class="figbox">${q.fig}</div>`;
+  if(q.t==='mc'){h+=`<div class="opts">${st.order.map((oi,k)=>{const cls=st.solved&&oi===q.a?'good':st.wrong.includes(oi)?'bad':'';
+      return `<button class="opt ${cls}" data-oi="${oi}" ${st.solved?'disabled':''}><span class="ol">${'ABCD'[k]})</span><span>${q.o[oi]}${q.or?`<span class="ru">${q.or[oi]}</span>`:''}</span></button>`;}).join('')}</div>`;}
+  else{h+=`<div class="numbox"><label>Жауабы <i>/ Ответ</i>: <input id="rvNum" inputmode="decimal" autocomplete="off" class="${st.solved?'good':''}" value="${st.solved?fmtNum(q.a):''}" ${st.solved?'disabled':''}></label>
+      <button class="btn" id="rvCheck" ${st.solved?'disabled':''}>Тексеру / Проверить</button></div>`;}
+  h+=`<div class="fb" id="rvFb"></div>`;
+  const ansTxt=q.t==='mc'?q.o[q.a]+(q.or?` <i>/ ${q.or[q.a]}</i>`:''):fmtNum(q.a);
+  h+=`<div class="sol" id="rvSol" ${st.solved||st.shown?'':'hidden'}><h4>Шешуі <i style="font-weight:400">/ Решение</i></h4><p>${q.sol}</p><p class="ru">${q.solr}</p><p><b>Жауабы:</b> ${ansTxt} <i style="color:#5b6478">/ Ответ</i></p></div>`;
+  h+=`<div class="actions"><button class="btn ghost" data-go="${RV.i-1}">← Алдыңғы</button>
+      <button class="btn ghost" id="rvShow">Шешімін көрсету / Показать решение</button>
+      ${RV.i<qs.length-1?`<button class="btn" data-go="${RV.i+1}">Келесі →</button>`:`<button class="btn" id="rvRestart">Қайта бастау</button>`}</div>`;
+  $('#rvBody').innerHTML=h;
+  if(q.t==='num'&&!st.solved){const inp=$('#rvNum');inp.addEventListener('keydown',e=>{if(e.key==='Enter')rvCheckNum();});}
+}
+function rvFb(ok){const f=$('#rvFb');f.className='fb '+(ok?'good':'bad');f.innerHTML=ok?'✓ Дұрыс! <i>Верно!</i>':'✗ Қате, қайталап көріңіз. <i>Неверно, попробуйте ещё раз.</i>';}
+function rvCheckNum(){const q=RV.t.v[3][RV.i],st=RV.st[RV.i],inp=$('#rvNum');const x=parseNum(inp.value);
+  if(isFinite(x)&&Math.abs(x-q.a)<0.011){st.solved=true;renderReview();rvFb(true);}
+  else{inp.classList.remove('good');inp.classList.add('bad');rvFb(false);}}
+$('#rvChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.home){RV=null;renderHome();show('home');return;}RV.i=+b.dataset.go;renderReview();window.scrollTo(0,0);});
+$('#rvBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=RV.t.v[3][RV.i],st=RV.st[RV.i];
+  if(b.dataset.go!==undefined){RV.i=+b.dataset.go;renderReview();window.scrollTo(0,0);return;}
+  if(b.classList.contains('opt')){const oi=+b.dataset.oi;if(oi===q.a){st.solved=true;renderReview();rvFb(true);}else{if(!st.wrong.includes(oi))st.wrong.push(oi);b.classList.add('bad');rvFb(false);}return;}
+  if(b.id==='rvCheck'){rvCheckNum();return;}
+  if(b.id==='rvShow'){st.shown=true;st.solved=true;renderReview();return;}
+  if(b.id==='rvRestart'){openReview(RV.t.id);}
+});
+
+/* ---------- Іске қосу ---------- */
+renderHome();flushPending();
+setInterval(()=>{if(!$('#home').hidden)renderHome();},60000);
+</script>
+</body>
+</html>
